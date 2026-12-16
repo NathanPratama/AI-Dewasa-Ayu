@@ -1,0 +1,37 @@
+export const RAHINAN_NOTES: Record<string, string> = {
+    'Soma Ribek': 'Senin Wage wuku Medangsia. Hari syukur atas hasil bumi, terutama padi.',
+    'Sabuh Emas': 'Saniscara Wage wuku Medangsia. Hari syukur atas hasil ternak dan rejeki.',
+    'Pager Wesi': 'Buda Kliwon wuku Sinta, disebut juga Pagerwesi. Hari penguatan batin setelah Saraswati.',
+    'Tumpek Landep': 'Saniscara Kliwon wuku Landep. Penghormatan kepada senjata, perkakas, dan benda tajam.',
+    'Tumpek Uduh': 'Saniscara Kliwon wuku Wariga. Penghormatan kepada tumbuh-tumbuhan.',
+    'Sugihan Jawa': 'Soma Wage wuku Sungsang. Penyucian lahir menjelang Galungan.',
+    'Sugihan Bali': 'Anggara Wage wuku Sungsang. Penyucian batin menjelang Galungan.',
+    'Penyekeban Galungan': 'Buda Wage wuku Dungulan. Hari menyiapkan buah dan reramuan untuk Galungan.',
+    'Penyajan Galungan': 'Wraspati Wage wuku Dungulan. Hari menata sesajen menjelang Galungan.',
+    'Penampahan Galungan': 'Sukra Kliwon wuku Dungulan. Hari menyiapkan lawar dan hidangan Galungan.',
+    Galungan: 'Buda Kliwon wuku Dungulan. Perayaan kemenangan dharma atas adharma.',
+    'Manis Galungan': 'Wraspati Umanis wuku Dungulan. Hari setelah Galungan, waktu berkunjung dan berbagi.',
+    'Pemaridan Guru': 'Sukra Paing wuku Dungulan. Hari mengantar guru atau orang yang dihormati.',
+    Ulihan: 'Saniscara Pon wuku Dungulan. Hari kembali dari kunjungan setelah Galungan.',
+    'Pemacekan Agung': 'Redite Wage wuku Kuningan. Hari menyiapkan upacara Kuningan.',
+    'Penampahan Kuningan': 'Soma Pon wuku Kuningan. Hari menyiapkan hidangan menjelang Kuningan.',
+    Kuningan: 'Saniscara Kliwon wuku Kuningan. Penutupan rangkaian Galungan, saat leluhur kembali.',
+    'Pegat Uwakan': 'Anggara Kliwon wuku Kuningan. Batas akhir kunjungan setelah Kuningan.',
+    'Tumpek Kandang': 'Saniscara Kliwon wuku Uye. Penghormatan kepada hewan ternak.',
+    'Tumpek Wayang': 'Saniscara Kliwon wuku Wayang. Penghormatan kepada wayang dan kesenian.',
+    Saraswati: 'Saniscara Umanis wuku Watugunung. Hari turunnya ilmu dan penghormatan kepada pustaka.',
+    'Banyu Pinaruh': 'Redite Paing wuku Sinta. Mandi di sumber air untuk menjernihkan pikiran setelah Saraswati.',
+    'Siwa Ratri': 'Malam pemujaan Siwa yang jatuh pada Tilem Sasih Kapitu.',
+    'Tawur Agung Kasanga': 'Upacara penyucian buana pada Tilem Sasih Kasanga, sehari sebelum Nyepi.',
+    Nyepi: 'Tahun Baru Saka. Hari hening dengan Catur Brata: tidak bekerja, tidak bepergian, tidak menyalakan api, dan tidak bersenang-senang.',
+    'Ngembak Geni': 'Sehari setelah Nyepi. Hari kembali beraktivitas dan bersilaturahmi.',
+    'Buda Cemeng': 'Setiap Buda Wage. Hari pembersihan dan penguatan diri.',
+    'Anggara Kasih': 'Setiap Anggara Kliwon. Hari memohon keselamatan dan kerahayuan.',
+    'Kajeng Kliwon': 'Setiap hari Kajeng yang jatuh pada Kliwon. Hari penghormatan kepada Siwa dan leluhur.',
+    Purnama: 'Puncak bulan terang. Hari yang lazim dipakai untuk persembahyangan.',
+    Tilem: 'Bulan mati. Hari penyucian dan penghormatan.',
+};
+
+export function rahinanNote(name: string): string {
+    return RAHINAN_NOTES[name] ?? 'Rainan dalam kalender Bali.';
+}
