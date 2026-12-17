@@ -16,50 +16,72 @@ export const MONTHS = [
 ] as const;
 
 export const WEEKDAYS = [
-    { bali: 'Redite', civil: 'Min' },
-    { bali: 'Soma', civil: 'Sen' },
-    { bali: 'Anggara', civil: 'Sel' },
-    { bali: 'Buda', civil: 'Rab' },
-    { bali: 'Wraspati', civil: 'Kam' },
-    { bali: 'Sukra', civil: 'Jum' },
-    { bali: 'Saniscara', civil: 'Sab' },
+    { bali: 'Redite', civil: 'Min', label: 'Minggu' },
+    { bali: 'Soma', civil: 'Sen', label: 'Senin' },
+    { bali: 'Anggara', civil: 'Sel', label: 'Selasa' },
+    { bali: 'Buda', civil: 'Rab', label: 'Rabu' },
+    { bali: 'Wraspati', civil: 'Kam', label: 'Kamis' },
+    { bali: 'Sukra', civil: 'Jum', label: 'Jumat' },
+    { bali: 'Saniscara', civil: 'Sab', label: 'Sabtu' },
 ] as const;
 
-const RAHINAN_RANK = [
-    'Nyepi',
-    'Galungan',
-    'Kuningan',
-    'Saraswati',
-    'Siwa Ratri',
-    'Pager Wesi',
-    'Tawur Agung Kasanga',
-    'Ngembak Geni',
-    'Tumpek Landep',
-    'Tumpek Uduh',
-    'Tumpek Kandang',
-    'Tumpek Wayang',
-    'Purnama',
-    'Tilem',
-    'Kajeng Kliwon',
-    'Anggara Kasih',
-    'Buda Cemeng',
-];
-
-export const PANCA_TONE: Record<string, string> = {
-    Umanis: 'bg-[#f7f3ea] text-[#24170f] ring-[#e4d7bf]',
-    Paing: 'bg-[#8f1d2c] text-[#fffaf3]',
-    Pon: 'bg-[#e2b340] text-[#24170f]',
-    Wage: 'bg-[#24170f] text-[#f7f1e4]',
-    Kliwon: 'bg-[#1d4e89] text-white',
+export const BHATARA: Record<string, string> = {
+    Sinta: 'Yama',
+    Landep: 'Mahadewa',
+    Ukir: 'Mahayakti',
+    Kulantir: 'Langsur',
+    Tolu: 'Bayu',
+    Gumbreg: 'Candra',
+    Wariga: 'Asmara',
+    Warigadean: 'Maharesi',
+    Julungwangi: 'Sambu',
+    Sungsang: 'Gana',
+    Dungulan: 'Kamajaya',
+    Kuningan: 'Indra',
+    Langkir: 'Kala',
+    Medangsia: 'Brahma',
+    Pujut: 'Guritna',
+    Pahang: 'Tantra',
+    Krulut: 'Wisnu',
+    Merakih: 'Suranggana',
+    Tambir: 'Siwa',
+    Medangkungan: 'Basuki',
+    Matal: 'Sakri',
+    Uye: 'Kowera',
+    Menail: 'Citragotra',
+    Prangbakat: 'Bisma',
+    Bala: 'Durga',
+    Ugu: 'Singajanma',
+    Wayang: 'Sri',
+    Klawu: 'Sadana',
+    Dukut: 'Baruna',
+    Watugunung: 'Anantaboga',
 };
 
-export const INGKEL_MEANING: Record<string, string> = {
-    Wong: 'manusia',
-    Sato: 'hewan berkaki empat',
-    Mina: 'ikan',
-    Manuk: 'burung',
-    Taru: 'tumbuh-tumbuhan',
-    Buku: 'pustaka',
+const HARI_RAYA = new Set([
+    'Penampahan Galungan',
+    'Galungan',
+    'Manis Galungan',
+    'Kuningan',
+    'Nyepi',
+    'Ngembak Geni',
+    'Tawur Agung Kasanga',
+    'Hari Raya Saraswati',
+    'Pagerwesi',
+    'Siwa Ratri',
+    'Tumpek Landep',
+    'Tumpek Uduh',
+    'Tumpek Krulut',
+    'Tumpek Kandang',
+    'Tumpek Wayang',
+]);
+
+const SASIH_DISPLAY: Record<string, string> = {
+    Kadasa: 'Kedasa',
+    'Nampih Kadasa': 'Nampih Kedasa',
+    Destha: 'Jyestha',
+    'Mala Destha': 'Mala Jyestha',
+    'Nampih Destha': 'Nampih Jyestha',
 };
 
 export interface BaliDay {
@@ -75,8 +97,16 @@ export interface BaliDay {
     sapta: string;
     panca: string;
     tri: string;
+    eka: string;
+    dwi: string;
+    catur: string;
+    sad: string;
+    asta: string;
+    sanga: string;
+    dasa: string;
     ingkel: string;
     rahinan: string[];
+    rawRahinan: string[];
 }
 
 export function dateKey(date: Date): string {
@@ -86,8 +116,21 @@ export function dateKey(date: Date): string {
     return `${date.getFullYear()}-${month}-${day}`;
 }
 
+export function formatDateId(date: Date): string {
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+
+    return `${day}-${month}-${date.getFullYear()}`;
+}
+
 export function readDay(date: Date, inMonth = true): BaliDay {
     const bali = new BalineseDate(date);
+    const rawRahinan = BalineseDateUtil.getRahinan(bali).map((item) => item.name);
+    const sapta = bali.saptaWara.name;
+    const panca = bali.pancaWara.name;
+    const wuku = bali.wuku.name;
+    const sasih = bali.sasih.name;
+    const phase = bali.sasihDayInfo.name;
 
     return {
         key: dateKey(date),
@@ -95,15 +138,23 @@ export function readDay(date: Date, inMonth = true): BaliDay {
         day: date.getDate(),
         inMonth,
         saka: bali.saka,
-        sasih: bali.sasih.name,
-        phase: bali.sasihDayInfo.name,
+        sasih,
+        phase,
         phaseDays: [...bali.sasihDay],
-        wuku: bali.wuku.name,
-        sapta: bali.saptaWara.name,
-        panca: bali.pancaWara.name,
+        wuku,
+        sapta,
+        panca,
         tri: bali.triWara.name,
+        eka: bali.ekaWara.name,
+        dwi: bali.dwiWara.name,
+        catur: bali.caturWara.name,
+        sad: bali.sadWara.name,
+        asta: bali.astaWara.name,
+        sanga: bali.sangaWara.name,
+        dasa: bali.dasaWara.name,
         ingkel: bali.ingkel.name,
-        rahinan: BalineseDateUtil.getRahinan(bali).map((item) => item.name),
+        rahinan: buildRerainan(rawRahinan, { sapta, panca, wuku, sasih, phase }),
+        rawRahinan,
     };
 }
 
@@ -135,12 +186,12 @@ export function phaseLabel(day: BaliDay): string {
     return `${day.phase} ${day.phaseDays[0]}`;
 }
 
-export function leadRahinan(names: string[]): string | null {
-    if (names.length === 0) {
-        return null;
-    }
+export function isHariRaya(day: BaliDay): boolean {
+    return day.inMonth && day.rahinan.some((name) => HARI_RAYA.has(name));
+}
 
-    return [...names].sort((left, right) => rank(left) - rank(right))[0] ?? null;
+export function wewaran(day: BaliDay): string[] {
+    return [day.eka || '–', day.dwi, day.tri, day.catur, day.panca, day.sad, day.sapta, day.asta, day.sanga, day.dasa];
 }
 
 export function formatCivil(date: Date): string {
@@ -152,8 +203,68 @@ export function formatCivil(date: Date): string {
     }).format(date);
 }
 
-function rank(name: string): number {
-    const index = RAHINAN_RANK.indexOf(name);
+function buildRerainan(
+    raw: string[],
+    context: { sapta: string; panca: string; wuku: string; sasih: string; phase: string },
+): string[] {
+    const { sapta, panca, wuku, sasih, phase } = context;
+    const sasihLabel = SASIH_DISPLAY[sasih] ?? sasih;
+    const list: string[] = [];
 
-    return index === -1 ? RAHINAN_RANK.length : index;
+    if (wuku === 'Watugunung') {
+        if (sapta === 'Buda') list.push('Hari Urip');
+        if (sapta === 'Wraspati') list.push('Hari Patetegan');
+        if (sapta === 'Sukra') list.push('Hari Pangredanaan');
+    }
+
+    if (wuku === 'Ukir' && sapta === 'Redite' && panca === 'Umanis') {
+        list.push('Redite Umanis Ukir');
+    }
+
+    if ((wuku === 'Ukir' || wuku === 'Klawu') && sapta === 'Sukra' && panca === 'Umanis') {
+        list.push('Hari Bhatara Sri');
+    }
+
+    if (wuku === 'Krulut' && sapta === 'Saniscara' && panca === 'Kliwon') {
+        list.push('Tumpek Krulut');
+    }
+
+    if ((wuku === 'Gumbreg' || wuku === 'Matal' || wuku === 'Ugu') && sapta === 'Buda' && panca === 'Kliwon') {
+        list.push(`Buda Kliwon ${wuku}`);
+    }
+
+    for (const name of raw) {
+        if (name === 'Kajeng Kliwon' || name === 'Anggara Kasih' || name === 'Buda Cemeng') {
+            continue;
+        }
+
+        if (name === 'Saraswati') {
+            list.push('Hari Raya Saraswati');
+        } else if (name === 'Sabuh Emas') {
+            list.push('Sabuh Mas');
+        } else if (name === 'Pager Wesi') {
+            list.push('Pagerwesi');
+        } else if (name === 'Purnama') {
+            list.push(`Purnama ${sasihLabel}`);
+        } else if (name === 'Tilem') {
+            list.push(`Tilem ${sasihLabel}`);
+        } else {
+            list.push(name);
+        }
+    }
+
+    if (raw.includes('Kajeng Kliwon')) {
+        const lunarSuffix = phase === 'Penanggal' || phase === 'Purnama' ? 'Enyitan' : 'Uwudan';
+        list.push(`Kajeng Keliwon ${lunarSuffix}`);
+    }
+
+    if (raw.includes('Anggara Kasih')) {
+        list.push(`Anggar Kasih ${wuku}`);
+    }
+
+    if (raw.includes('Buda Cemeng')) {
+        list.push(`Buda Wage ${wuku}`);
+    }
+
+    return list;
 }
