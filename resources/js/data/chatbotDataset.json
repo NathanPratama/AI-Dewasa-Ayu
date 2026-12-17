@@ -1,0 +1,352 @@
+[
+    {
+        "id": "salam-pembuka",
+        "kategori": "Umum",
+        "pertanyaan": [
+            "halo",
+            "hai",
+            "selamat pagi",
+            "selamat siang",
+            "selamat sore",
+            "selamat malam",
+            "om swastyastu"
+        ],
+        "kataKunci": ["halo", "hai", "swastyastu", "salam"],
+        "jawaban": [
+            "Om Swastyastu! Ada yang ingin Anda tanyakan seputar Kalender Bali ({{bulan}} {{tahun}}), rerainan, atau hari penting?",
+            "Halo! Saya siap membantu membaca informasi wuku, wewaran, rerainan, maupun hari peringatan pada bulan {{bulan}} {{tahun}}.",
+            "Om Swastyastu! Silakan pilih tanggal di kalender atau tulis pertanyaan Anda di sini."
+        ]
+    },
+    {
+        "id": "pengertian-otonan",
+        "kategori": "Tradisi Bali",
+        "pertanyaan": ["apa itu otonan", "jelaskan otonan", "kapan otonan dirayakan", "arti otonan"],
+        "kataKunci": ["otonan", "kelahiran", "pawukon"],
+        "jawaban": [
+            "Otonan adalah upacara peringatan hari kelahiran dalam tradisi Hindu Bali yang dihitung berdasarkan pertemuan Sapta Wara, Panca Wara, dan Wuku setiap 210 hari (6 bulan Bali).",
+            "Dalam kalender Bali, otonan dirayakan setiap 210 hari sekali saat kombinasi Saptawara, Pancawara, dan Wuku kelahiran seseorang berulang kembali."
+        ]
+    },
+    {
+        "id": "pengertian-galungan-penjor",
+        "kategori": "Hari Raya",
+        "pertanyaan": [
+            "apa makna penjor galungan",
+            "kenapa pasang penjor",
+            "arti galungan",
+            "makna hari raya galungan"
+        ],
+        "kataKunci": ["penjor", "makna galungan", "arti galungan", "dharma", "adharma"],
+        "jawaban": [
+            "Galungan (Buda Kliwon Dungulan) merayakan kemenangan Dharma melawan Adharma. Sehari sebelumnya (Penampahan), umat memasang penjor sebagai simbol syukur dan kemakmuran atas anugerah Sang Hyang Widhi.",
+            "Penjor yang dipasang menjelang Galungan melambangkan Gunung Agung serta ungkapan terima kasih atas hasil bumi yang menopang kehidupan manusia."
+        ]
+    },
+    {
+        "id": "pengertian-dewasa-ayu",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu dewasa ayu", "maksud dewasa ayu", "hari baik dalam kalender bali"],
+        "kataKunci": ["dewasa", "hari baik", "padewasan"],
+        "jawaban": [
+            "Dewasa Ayu (Padewasan) adalah hari baik yang dipilih berdasarkan perhitungan wuku, wewaran, sasih, penanggal/pangelong, serta ala-ayuning dewasa untuk melaksanakan upacara atau kegiatan penting.",
+            "Dalam tradisi Bali, Dewasa Ayu merujuk pada waktu yang dianggap harmonis untuk memulai pekerjaan, membangun rumah, bertani, atau melangsungkan yadnya."
+        ]
+    },
+    {
+        "id": "pengertian-kajeng-kliwon",
+        "kategori": "Rerainan",
+        "pertanyaan": [
+            "apa itu kajeng kliwon",
+            "beda kajeng kliwon enyitan dan uwudan",
+            "kenapa kajeng kliwon setiap 15 hari"
+        ],
+        "kataKunci": ["kajeng", "kliwon", "keliwon", "enyitan", "uwudan"],
+        "jawaban": [
+            "Kajeng Kliwon terjadi setiap 15 hari sekali saat Triwara Kajeng bertemu Pancawara Kliwon. Enyitan berlangsung saat bulan menuju purnama (Penanggal), sedangkan Uwudan saat bulan menuju tilem (Pangelong).",
+            "Pada hari Kajeng Kliwon, umat Hindu di Bali menghaturkan segehan dan canang untuk menjaga keharmonisan bhuana agung dan bhuana alit."
+        ]
+    },
+    {
+        "id": "pengertian-tumpek",
+        "kategori": "Rerainan",
+        "pertanyaan": ["apa saja jenis tumpek", "kenapa disebut tumpek", "penjelasan hari tumpek"],
+        "kataKunci": ["tumpek", "saniscara kliwon"],
+        "jawaban": [
+            "Tumpek jatuh setiap Saniscara (Sabtu) Kliwon (tiap 35 hari) dan terdiri dari 6 siklus utama: Tumpek Landep, Tumpek Uduh (Wariga), Tumpek Kuningan, Tumpek Krulut, Tumpek Kandang, dan Tumpek Wayang.",
+            "Setiap Tumpek memuliakan ciptaan Tuhan yang berbeda: perkakas (Landep), tumbuhan (Uduh), leluhur (Kuningan), seni/kasih sayang (Krulut), satwa (Kandang), dan seni pewayangan (Wayang)."
+        ]
+    },
+    {
+        "id": "pengertian-catur-brata",
+        "kategori": "Hari Raya",
+        "pertanyaan": ["apa itu catur brata penyepian", "aturan saat nyepi", "pantangan hari nyepi"],
+        "kataKunci": ["catur brata", "penyepian", "pantangan nyepi", "amati geni"],
+        "jawaban": [
+            "Catur Brata Penyepian terdiri dari 4 pantangan saat Nyepi: Amati Geni (tidak menyalakan api/lampu), Amati Karya (tidak bekerja), Amati Lelungan (tidak bepergian), dan Amati Lelanguan (tidak bersenang-senang).",
+            "Saat Nyepi, umat menjalani Catur Brata Penyepian selama 24 jam penuh mulai fajar untuk introspeksi diri (mulat sarira) dan mengistirahatkan alam."
+        ]
+    },
+    {
+        "id": "pengertian-tri-hita-karana",
+        "kategori": "Falsafah Bali",
+        "pertanyaan": ["apa itu tri hita karana", "jelaskan tri hita karana"],
+        "kataKunci": ["tri hita karana", "parahyangan", "pawongan", "palemahan"],
+        "jawaban": [
+            "Tri Hita Karana adalah tiga penyebab kebahagiaan dalam budaya Bali: Parahyangan (harmoni dengan Tuhan), Pawongan (harmoni dengan sesama), dan Palemahan (harmoni dengan alam).",
+            "Nilai Tri Hita Karana tercermin dalam banyak rerainan Bali, seperti Tumpek Uduh dan Tumpek Kandang yang merayakan hubungan harmonis manusia dengan alam (Palemahan)."
+        ]
+    },
+    {
+        "id": "info-wewaran",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu wewaran", "berapa jenis wewaran", "arti ekawara sampai dasawara"],
+        "kataKunci": ["wewaran", "saptawara", "pancawara", "triwara"],
+        "jawaban": [
+            "Wewaran adalah siklus hari dalam kalender Bali dari 1 hingga 10 hari (Ekawara sampai Dasawara). Pada tanggal terpilih ({{tanggal_terpilih}}), wukunya adalah {{wuku}} dengan Sasih {{sasih}}.",
+            "Sistem wewaran memadukan berbagai siklus harian (seperti Triwara, Pancawara, dan Saptawara) untuk menentukan hari suci seperti Kajeng Kliwon, Anggar Kasih, dan Buda Wage."
+        ]
+    },
+    {
+        "id": "pengertian-ingkel",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu ingkel", "jenis jenis ingkel", "urutan ingkel", "arti ingkel dalam kalender bali"],
+        "kataKunci": ["ingkel", "pantangan"],
+        "jawaban": [
+            "Ingkel adalah siklus pantangan yang berganti setiap wuku (7 hari, Redite sampai Saniscara). Ada enam secara berurutan: Wong (manusia), Sato (hewan), Mina (ikan), Manuk (unggas), Taru (pohon/kayu), dan Buku (tanaman beruas).",
+            "Enam ingkel berputar setiap 42 hari: Wong, Sato, Mina, Manuk, Taru, lalu Buku. Pada wuku terpilih ({{wuku}}), perhatikan ingkelnya sebelum memulai pekerjaan yang berkaitan."
+        ]
+    },
+    {
+        "id": "ingkel-wong",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu ingkel wong", "pantangan ingkel wong", "wuku apa saja ingkel wong"],
+        "kataKunci": ["ingkel wong"],
+        "jawaban": [
+            "Ingkel Wong berkaitan dengan manusia. Pada masa ini sebaiknya tidak melaksanakan acara atau yadnya yang berkaitan dengan manusia, misalnya pawiwahan.",
+            "Ingkel Wong jatuh pada wuku Sinta, Wariga, Langkir, Tambir, Bala. Pantangannya: melaksanakan acara atau yadnya yang berkaitan dengan manusia, misalnya pawiwahan."
+        ]
+    },
+    {
+        "id": "ingkel-sato",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu ingkel sato", "pantangan ingkel sato", "wuku apa saja ingkel sato"],
+        "kataKunci": ["ingkel sato"],
+        "jawaban": [
+            "Ingkel Sato berkaitan dengan hewan. Pada masa ini sebaiknya tidak mulai memelihara atau beternak hewan.",
+            "Ingkel Sato jatuh pada wuku Landep, Warigadean, Medangsia, Medangkungan, Ugu. Pantangannya: mulai memelihara atau beternak hewan."
+        ]
+    },
+    {
+        "id": "ingkel-mina",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu ingkel mina", "pantangan ingkel mina", "wuku apa saja ingkel mina"],
+        "kataKunci": ["ingkel mina"],
+        "jawaban": [
+            "Ingkel Mina berkaitan dengan ikan. Pada masa ini sebaiknya tidak mulai memelihara atau menangkap ikan.",
+            "Ingkel Mina jatuh pada wuku Ukir, Julungwangi, Pujut, Matal, Wayang. Pantangannya: mulai memelihara atau menangkap ikan."
+        ]
+    },
+    {
+        "id": "ingkel-manuk",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu ingkel manuk", "pantangan ingkel manuk", "wuku apa saja ingkel manuk"],
+        "kataKunci": ["ingkel manuk"],
+        "jawaban": [
+            "Ingkel Manuk berkaitan dengan unggas. Pada masa ini sebaiknya tidak mulai memelihara unggas seperti ayam, bebek, atau burung.",
+            "Ingkel Manuk jatuh pada wuku Kulantir, Sungsang, Pahang, Uye, Klawu. Pantangannya: mulai memelihara unggas seperti ayam, bebek, atau burung."
+        ]
+    },
+    {
+        "id": "ingkel-taru",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu ingkel taru", "pantangan ingkel taru", "wuku apa saja ingkel taru"],
+        "kataKunci": ["ingkel taru"],
+        "jawaban": [
+            "Ingkel Taru berkaitan dengan pohon/kayu. Pada masa ini sebaiknya tidak menebang pohon untuk bahan bangunan atau mulai menanam pohon.",
+            "Ingkel Taru jatuh pada wuku Tolu, Dungulan, Krulut, Menail, Dukut. Pantangannya: menebang pohon untuk bahan bangunan atau mulai menanam pohon."
+        ]
+    },
+    {
+        "id": "ingkel-buku",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu ingkel buku", "pantangan ingkel buku", "wuku apa saja ingkel buku"],
+        "kataKunci": ["ingkel buku"],
+        "jawaban": [
+            "Ingkel Buku berkaitan dengan tanaman beruas. Pada masa ini sebaiknya tidak menebang atau memotong tanaman beruas seperti bambu dan tebu.",
+            "Ingkel Buku jatuh pada wuku Gumbreg, Kuningan, Merakih, Prangbakat, Watugunung. Pantangannya: menebang atau memotong tanaman beruas seperti bambu dan tebu."
+        ]
+    },
+    {
+        "id": "daftar-wuku",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu wuku", "sebutkan 30 wuku", "urutan wuku bali"],
+        "kataKunci": ["wuku", "pawukon"],
+        "jawaban": [
+            "Wuku adalah siklus 7 harian dalam Pawukon. Ada 30 wuku sehingga satu putaran berlangsung 210 hari. Urutannya: Sinta, Landep, Ukir, Kulantir, Tolu, Gumbreg, Wariga, Warigadean, Julungwangi, Sungsang, Dungulan, Kuningan, Langkir, Medangsia, Pujut, Pahang, Krulut, Merakih, Tambir, Medangkungan, Matal, Uye, Menail, Prangbakat, Bala, Ugu, Wayang, Klawu, Dukut, Watugunung.",
+            "Pawukon dimulai dari wuku Sinta dan berakhir di Watugunung. Pada tanggal terpilih ({{tanggal_terpilih}}), wukunya adalah {{wuku}}."
+        ]
+    },
+    {
+        "id": "info-saptawara-pancawara",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu saptawara", "apa itu pancawara", "urip saptawara dan pancawara", "neptu hari bali"],
+        "kataKunci": ["urip", "neptu", "saptawara", "pancawara"],
+        "jawaban": [
+            "Saptawara dan urip-nya: Redite 5, Soma 4, Anggara 3, Buda 7, Wraspati 8, Sukra 6, Saniscara 9.",
+            "Pancawara dan urip-nya: Umanis 5, Paing 9, Pon 7, Wage 4, Kliwon 8. Urip dipakai dalam berbagai perhitungan padewasan."
+        ]
+    },
+    {
+        "id": "info-sasih",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu sasih", "nama nama sasih bali", "urutan sasih"],
+        "kataKunci": ["sasih", "bulan bali"],
+        "jawaban": [
+            "Sasih adalah bulan dalam kalender Saka Bali. Urutannya: Kasa, Karo, Katiga, Kapat, Kalima, Kanem, Kapitu, Kawolu, Kasanga, Kadasa, Jyestha, dan Sadha.",
+            "Tanggal terpilih ({{tanggal_terpilih}}) berada pada Sasih {{sasih}}."
+        ]
+    },
+    {
+        "id": "penanggal-pangelong",
+        "kategori": "Kalender Bali",
+        "pertanyaan": ["apa itu penanggal", "apa itu pangelong", "beda penanggal dan pangelong"],
+        "kataKunci": ["penanggal", "pangelong", "panglong"],
+        "jawaban": [
+            "Penanggal adalah paruh bulan terang, dihitung 1 sampai 15 setelah Tilem menuju Purnama.",
+            "Pangelong (panglong) adalah paruh bulan gelap, dihitung 1 sampai 15 setelah Purnama menuju Tilem."
+        ]
+    },
+    {
+        "id": "purnama-tilem",
+        "kategori": "Rerainan",
+        "pertanyaan": ["apa itu purnama", "apa itu tilem", "makna purnama tilem"],
+        "kataKunci": ["purnama", "tilem"],
+        "jawaban": [
+            "Purnama adalah bulan penuh, saat umat Hindu Bali memuja Sang Hyang Candra dan memohon kesucian serta anugerah.",
+            "Tilem adalah bulan mati, saat umat melakukan persembahyangan untuk penyucian diri dan memuja Sang Hyang Surya."
+        ]
+    },
+    {
+        "id": "rerainan-pancawara",
+        "kategori": "Rerainan",
+        "pertanyaan": ["apa itu anggar kasih", "apa itu buda wage", "apa itu buda cemeng", "apa itu buda kliwon"],
+        "kataKunci": ["anggar kasih", "buda wage", "buda cemeng", "buda kliwon"],
+        "jawaban": [
+            "Anggar Kasih jatuh pada Anggara Kliwon, hari untuk introspeksi dan menumbuhkan kasih sayang serta membersihkan diri.",
+            "Buda Wage (Buda Cemeng) identik dengan pemujaan Bhatari Manik Galih, sedangkan Buda Kliwon adalah hari suci saat Rabu bertemu Kliwon."
+        ]
+    },
+    {
+        "id": "saraswati-pagerwesi",
+        "kategori": "Hari Raya",
+        "pertanyaan": [
+            "kapan hari saraswati",
+            "apa itu banyu pinaruh",
+            "apa itu soma ribek",
+            "apa itu sabuh mas",
+            "apa itu pagerwesi"
+        ],
+        "kataKunci": ["saraswati", "banyu pinaruh", "soma ribek", "sabuh mas", "pagerwesi"],
+        "jawaban": [
+            "Saraswati (Saniscara Umanis Watugunung) memperingati turunnya ilmu pengetahuan. Esoknya Banyu Pinaruh (Redite Paing Sinta) untuk penyucian diri.",
+            "Setelah Saraswati ada Soma Ribek (Soma Pon Sinta), Sabuh Mas (Anggara Wage Sinta), dan Pagerwesi (Buda Kliwon Sinta) untuk memperteguh diri."
+        ]
+    },
+    {
+        "id": "rangkaian-galungan",
+        "kategori": "Hari Raya",
+        "pertanyaan": [
+            "rangkaian hari raya galungan",
+            "apa itu sugihan",
+            "apa itu penyekeban",
+            "apa itu penampahan",
+            "kapan kuningan"
+        ],
+        "kataKunci": ["sugihan", "penyekeban", "penyajaan", "penampahan", "umanis galungan", "kuningan"],
+        "jawaban": [
+            "Rangkaian Galungan: Sugihan Jawa (Wraspati Wage Sungsang), Sugihan Bali (Sukra Kliwon Sungsang), Penyekeban (Redite Paing Dungulan), Penyajaan (Soma Pon Dungulan), Penampahan (Anggara Wage Dungulan), lalu Galungan.",
+            "Sehari setelah Galungan adalah Umanis Galungan. Sepuluh hari setelah Galungan dirayakan Kuningan (Saniscara Kliwon Kuningan)."
+        ]
+    },
+    {
+        "id": "rangkaian-nyepi",
+        "kategori": "Hari Raya",
+        "pertanyaan": ["kapan nyepi", "apa itu melasti", "apa itu tawur kesanga", "apa itu ngembak geni"],
+        "kataKunci": ["nyepi", "melasti", "tawur", "pengerupukan", "ngembak geni"],
+        "jawaban": [
+            "Nyepi menyambut Tahun Baru Saka, sehari setelah Tilem Kasanga. Sebelumnya ada Melasti (penyucian) dan Tawur Kesanga yang disertai Pengerupukan.",
+            "Sehari setelah Nyepi disebut Ngembak Geni, saat umat saling berkunjung dan memaafkan."
+        ]
+    },
+    {
+        "id": "siwaratri",
+        "kategori": "Hari Raya",
+        "pertanyaan": ["apa itu siwaratri", "kapan siwaratri"],
+        "kataKunci": ["siwaratri"],
+        "jawaban": [
+            "Siwaratri jatuh sehari sebelum Tilem Kapitu, malam pemujaan Dewa Siwa untuk mawas diri.",
+            "Brata Siwaratri umumnya meliputi mona (tidak berbicara), upawasa (puasa), dan jagra (tidak tidur)."
+        ]
+    },
+    {
+        "id": "uncal-balung",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": ["apa itu uncal balung", "kapan uncal balung", "pantangan uncal balung"],
+        "kataKunci": ["uncal balung", "nguncal balung"],
+        "jawaban": [
+            "Uncal Balung adalah masa yang dihindari untuk pekerjaan penting, termasuk pawiwahan. Salah satu patokan menyebut dari Buda Pon Sungsang sampai Buda Kliwon Pahang.",
+            "Selama Uncal Balung sebaiknya tidak memulai pekerjaan penting. Batas awal dan akhirnya bisa berbeda antar sumber, jadi konfirmasikan kepada sulinggih atau ahli wariga."
+        ]
+    },
+    {
+        "id": "rangda-tiga",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": ["apa itu rangda tiga", "wuku rangda tiga", "boleh menikah saat rangda tiga"],
+        "kataKunci": ["rangda tiga"],
+        "jawaban": [
+            "Rangda Tiga adalah wuku yang dihindari untuk pawiwahan, umumnya Wariga, Warigadean, Pujut, Pahang, Menail, dan Prangbakat.",
+            "Dalam padewasan, pawiwahan pada wuku Rangda Tiga dipercaya kurang baik bagi keutuhan rumah tangga. Daftar wukunya dapat berbeda antar sumber."
+        ]
+    },
+    {
+        "id": "tanpa-guru",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": ["apa itu wuku tanpa guru", "wuku tanpa guru apa saja"],
+        "kataKunci": ["tanpa guru"],
+        "jawaban": [
+            "Wuku Tanpa Guru adalah wuku yang tidak memiliki unsur Guru, yaitu Gumbreg, Kuningan, Medangkungan, dan Klawu.",
+            "Pada wuku Tanpa Guru sebaiknya tidak mulai belajar atau memulai hal penting."
+        ]
+    },
+    {
+        "id": "semut-sedulur",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": ["apa itu semut sedulur", "arti semut sadulur"],
+        "kataKunci": ["semut sedulur", "semut sadulur"],
+        "jawaban": [
+            "Semut Sedulur adalah tiga hari berurutan berurip 13: Sukra Pon, Saniscara Wage, dan Redite Kliwon.",
+            "Semut Sedulur baik untuk gotong royong atau membentuk perkumpulan, tetapi dihindari untuk penguburan atau pembakaran jenazah."
+        ]
+    },
+    {
+        "id": "kala-gotongan",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": ["apa itu kala gotongan", "arti kala gotongan"],
+        "kataKunci": ["kala gotongan"],
+        "jawaban": [
+            "Kala Gotongan adalah tiga hari berurutan berurip 14: Sukra Kliwon, Saniscara Umanis, dan Redite Paing.",
+            "Kala Gotongan dianggap baik untuk memulai usaha, tetapi dihindari untuk penguburan atau pembakaran jenazah."
+        ]
+    },
+    {
+        "id": "dewasa-pawiwahan",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": ["hari baik menikah", "dewasa ayu nganten", "sasih baik untuk pawiwahan"],
+        "kataKunci": ["pawiwahan", "nganten", "menikah"],
+        "jawaban": [
+            "Pertimbangan dewasa pawiwahan meliputi wuku, sasih, penanggal/pangelong, dan wewaran. Sasih yang umum dianggap baik: Katiga, Kapat, Kalima, Kapitu, dan Kadasa.",
+            "Umumnya dihindari: Pangelong, Ingkel Wong, Rangda Tiga, wuku Tanpa Guru, dan Uncal Balung. Keputusan akhir sebaiknya dikonsultasikan dengan sulinggih sesuai desa, kala, patra."
+        ]
+    }
+]

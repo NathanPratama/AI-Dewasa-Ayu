@@ -1,0 +1,258 @@
+[
+    {
+        "id": "ayu-nulus",
+        "nama": "Ayu Nulus",
+        "jenis": "ayu",
+        "bobot": 3,
+        "cocokUntuk": ["umum", "usaha", "pekerjaan", "perjalanan"],
+        "hindariUntuk": [],
+        "syarat": {
+            "sapta": ["Wraspati", "Sukra"],
+            "panca": ["Umanis"],
+            "phase": ["Penanggal"]
+        },
+        "deskripsi": "Baik untuk berbagai kegiatan penting, memulai usaha, melamar pekerjaan, maupun urusan yang diharapkan lancar."
+    },
+    {
+        "id": "sedana-yoga",
+        "nama": "Sedana Yoga",
+        "jenis": "ayu",
+        "bobot": 3,
+        "cocokUntuk": ["usaha", "perdagangan", "keuangan"],
+        "hindariUntuk": [],
+        "syarat": {
+            "ekaJalaRsi": ["Patining Amerta", "Kamertaan", "Kinasihan Amerta", "Sidha Kasobagian"],
+            "pancaSuda": ["Wisesa Segara", "Tunggak Semi", "Sumur Sinaba"]
+        },
+        "deskripsi": "Baik untuk membuka usaha, berdagang, membuat tempat niaga, serta kegiatan yang berkaitan dengan rezeki dan kemakmuran."
+    },
+    {
+        "id": "amerta-buana",
+        "nama": "Amerta Buana",
+        "jenis": "ayu",
+        "bobot": 3,
+        "cocokUntuk": ["yadnya", "persembahyangan", "pernikahan", "rumah"],
+        "hindariUntuk": [],
+        "syarat": {
+            "phase": ["Penanggal", "Purnama"],
+            "ekaJalaRsi": ["Patining Amerta", "Kinasihan Amerta", "Rahayu", "Suka Rahayu", "Luwih Bagia"]
+        },
+        "deskripsi": "Hari yang selaras untuk upacara keagamaan (Dewa Yadnya), penyucian, memulai pembangunan, maupun niat baik keluarga."
+    },
+    {
+        "id": "ayu-badra",
+        "nama": "Ayu Badra",
+        "jenis": "ayu",
+        "bobot": 3,
+        "cocokUntuk": ["rumah", "usaha", "pertanian"],
+        "hindariUntuk": [],
+        "syarat": {
+            "pancaSuda": ["Tunggak Semi", "Wisesa Segara"],
+            "phase": ["Penanggal"]
+        },
+        "deskripsi": "Baik untuk membangun atau merenovasi rumah, bercocok tanam, dan merintis usaha baru."
+    },
+    {
+        "id": "eka-jala-rsi-ayu",
+        "nama": "Eka Jala Rsi Menguntungkan",
+        "jenis": "ayu",
+        "bobot": 2,
+        "cocokUntuk": ["umum", "usaha", "pernikahan", "rumah", "yadnya", "pekerjaan"],
+        "hindariUntuk": [],
+        "syarat": {
+            "ekaJalaRsi": [
+                "Bagna Mapasah",
+                "Bahu Putra",
+                "Bahu Astawa",
+                "Buat Suka",
+                "Kamertaan",
+                "Kasobagian",
+                "Kinasihan Amerta",
+                "Kinasihan Jana",
+                "Langgeng Kayohanaan",
+                "Luwih Bagia",
+                "Manggih Bagia",
+                "Manggih Suka",
+                "Patining Amerta",
+                "Rahayu",
+                "Sidha Kasobagian",
+                "Subagia",
+                "Suka Kapanggih",
+                "Suka Pinanggih",
+                "Suka Rahayu",
+                "Tininggaling Suka",
+                "Werdhi Putra",
+                "Werdhi Sarwa Mule"
+            ]
+        },
+        "deskripsi": "Lintang/Eka Jala Rsi hari ini bernilai positif untuk kesejahteraan, kebahagiaan, dan kelancaran kegiatan."
+    },
+    {
+        "id": "eka-jala-rsi-ala",
+        "nama": "Eka Jala Rsi Kurang Baik",
+        "jenis": "ala",
+        "bobot": 2,
+        "cocokUntuk": [],
+        "hindariUntuk": ["pernikahan", "rumah", "usaha", "pekerjaan"],
+        "syarat": {
+            "ekaJalaRsi": ["Buat Kingking", "Buat Lara", "Buat Merang", "Buat Sebet", "Dahat Kingking", "Kameranan"]
+        },
+        "deskripsi": "Eka Jala Rsi hari ini condong membawa hambatan atau duka; sebaiknya tunda hajatan besar atau pembukaan usaha baru."
+    },
+    {
+        "id": "panca-suda-ayu",
+        "nama": "Panca Suda Baik",
+        "jenis": "ayu",
+        "bobot": 2,
+        "cocokUntuk": ["usaha", "perdagangan", "pekerjaan", "pernikahan", "umum"],
+        "hindariUntuk": [],
+        "syarat": {
+            "pancaSuda": ["Wisesa Segara", "Tunggak Semi", "Satria Wibawa", "Sumur Sinaba"]
+        },
+        "deskripsi": "Panca Suda hari ini memberi watak rezeki berkelanjutan, wibawa, atau pengetahuan yang luas."
+    },
+    {
+        "id": "panca-suda-ala",
+        "nama": "Panca Suda Pantangan",
+        "jenis": "ala",
+        "bobot": 2,
+        "cocokUntuk": [],
+        "hindariUntuk": ["usaha", "perdagangan", "pernikahan", "rumah"],
+        "syarat": {
+            "pancaSuda": ["Lebu Katiup Angin", "Satria Wirang", "Bumi Kapetak"]
+        },
+        "deskripsi": "Panca Suda hari ini kurang mendukung kestabilan harta atau kehormatan; hindari transaksi besar atau mulai usaha."
+    },
+    {
+        "id": "rakam-ayu",
+        "nama": "Rakam Mendukung",
+        "jenis": "ayu",
+        "bobot": 1,
+        "cocokUntuk": ["umum", "pekerjaan", "pernikahan", "usaha"],
+        "hindariUntuk": [],
+        "syarat": {
+            "rakam": ["Mantri Sinaroja", "Sanggar Waringin", "Demang Kandhuruwan"]
+        },
+        "deskripsi": "Unsur Rakam hari ini memberi keteduhan, wibawa, dan dukungan dalam kepemimpinan maupun keluarga."
+    },
+    {
+        "id": "rakam-ala",
+        "nama": "Rakam Pantangan",
+        "jenis": "ala",
+        "bobot": 2,
+        "cocokUntuk": [],
+        "hindariUntuk": ["perjalanan", "pernikahan", "rumah", "usaha"],
+        "syarat": {
+            "rakam": ["Nuju Pati", "Kala Tinantang", "Macan Katawan"]
+        },
+        "deskripsi": "Unsur Rakam hari ini perlu diwaspadai; kurang dianjurkan untuk perjalanan jauh berisiko atau hajatan penting."
+    },
+    {
+        "id": "purnama-yadnya",
+        "nama": "Purnama (Suklapaksa Puncak)",
+        "jenis": "ayu",
+        "bobot": 2,
+        "cocokUntuk": ["yadnya", "persembahyangan", "penyucian"],
+        "hindariUntuk": ["potong rambut"],
+        "syarat": {
+            "phase": ["Purnama"]
+        },
+        "deskripsi": "Sangat baik untuk persembahyangan, Dewa Yadnya, dan permohonan kerahayuan."
+    },
+    {
+        "id": "tilem-yadnya",
+        "nama": "Tilem (Kresnapaksa Puncak)",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": ["penyucian", "yadnya"],
+        "hindariUntuk": ["pernikahan", "usaha", "potong rambut"],
+        "syarat": {
+            "phase": ["Tilem"]
+        },
+        "deskripsi": "Baik untuk penyucian diri dan Bhuta Yadnya, tetapi lazim dihindari untuk pernikahan (pawiwahan) atau meresmikan usaha."
+    },
+    {
+        "id": "kala-gotongan",
+        "nama": "Kala Gotongan (Urip 14)",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": ["usaha", "perkumpulan"],
+        "hindariUntuk": ["pitra yadnya", "penguburan"],
+        "syarat": {
+            "uripTotal": [14]
+        },
+        "deskripsi": "Nilai urip Saptawara + Pancawara berjumlah 14; dihindari untuk upacara penguburan/atiwa-tiwa, namun baik untuk mulai usaha."
+    },
+    {
+        "id": "ingkel-wong",
+        "nama": "Ingkel Wong",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": [],
+        "hindariUntuk": ["potong rambut", "manusa yadnya", "pernikahan"],
+        "syarat": {
+            "ingkel": ["Wong"]
+        },
+        "deskripsi": "Pantangan terkait manusia (wong); sebaiknya hindari upacara manusa yadnya tertentu dan pangkas rambut."
+    },
+    {
+        "id": "ingkel-sato",
+        "nama": "Ingkel Sato",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": [],
+        "hindariUntuk": ["ternak", "hewan"],
+        "syarat": {
+            "ingkel": ["Sato"]
+        },
+        "deskripsi": "Pantangan terkait hewan berkaki empat (sato); hindari membeli atau mengupacarai hewan ternak."
+    },
+    {
+        "id": "ingkel-mina",
+        "nama": "Ingkel Mina",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": [],
+        "hindariUntuk": ["perikanan", "melaut"],
+        "syarat": {
+            "ingkel": ["Mina"]
+        },
+        "deskripsi": "Pantangan terkait ikan (mina); kurang baik untuk memulai usaha perikanan atau membuat tambak."
+    },
+    {
+        "id": "ingkel-manuk",
+        "nama": "Ingkel Manuk",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": [],
+        "hindariUntuk": ["unggas", "ternak"],
+        "syarat": {
+            "ingkel": ["Manuk"]
+        },
+        "deskripsi": "Pantangan terkait unggas/burung (manuk); kurang baik untuk memelihara atau menjual unggas."
+    },
+    {
+        "id": "ingkel-taru",
+        "nama": "Ingkel Taru",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": [],
+        "hindariUntuk": ["pertanian", "rumah", "menanam"],
+        "syarat": {
+            "ingkel": ["Taru"]
+        },
+        "deskripsi": "Pantangan terkait tumbuh-tumbuhan (taru); hindari menebang kayu bangunan atau menanam pohon keras."
+    },
+    {
+        "id": "ingkel-buku",
+        "nama": "Ingkel Buku",
+        "jenis": "ala",
+        "bobot": 1,
+        "cocokUntuk": [],
+        "hindariUntuk": ["rumah", "pustaka"],
+        "syarat": {
+            "ingkel": ["Buku"]
+        },
+        "deskripsi": "Pantangan terkait benda beruas seperti bambu (buku); hindari menebang bambu untuk bahan bangunan."
+    }
+]

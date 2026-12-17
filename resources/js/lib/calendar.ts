@@ -105,6 +105,16 @@ export interface BaliDay {
     sanga: string;
     dasa: string;
     ingkel: string;
+    uripTotal: number;
+    ekaJalaRsi: string;
+    pancaSuda: string;
+    pararasan: string;
+    rakam: string;
+    jejepan: string;
+    lintang: string;
+    watekAlit: string;
+    watekMadya: string;
+    pratithiSamutPada: string;
     rahinan: string[];
     rawRahinan: string[];
 }
@@ -153,6 +163,16 @@ export function readDay(date: Date, inMonth = true): BaliDay {
         sanga: bali.sangaWara.name,
         dasa: bali.dasaWara.name,
         ingkel: bali.ingkel.name,
+        uripTotal: bali.saptaWara.urip + bali.pancaWara.urip,
+        ekaJalaRsi: bali.ekaJalaRsi.name,
+        pancaSuda: bali.pancaSuda.name,
+        pararasan: bali.pararasan.name,
+        rakam: bali.rakam.name,
+        jejepan: bali.jejepan.name,
+        lintang: bali.lintang.name,
+        watekAlit: bali.watekAlit.name,
+        watekMadya: bali.watekMadya.name,
+        pratithiSamutPada: bali.pratithiSamutPada.name,
         rahinan: buildRerainan(rawRahinan, { sapta, panca, wuku, sasih, phase }),
         rawRahinan,
     };

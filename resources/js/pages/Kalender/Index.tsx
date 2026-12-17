@@ -58,11 +58,12 @@ export default function Index() {
         () => ({
             year,
             month,
+            days,
             selectedDay: selected,
             rerainan,
             importantDays,
         }),
-        [year, month, selected, rerainan, importantDays],
+        [year, month, days, selected, rerainan, importantDays],
     );
 
     function show(nextYear: (typeof YEARS)[number], nextMonth: number, nextDay: number) {
