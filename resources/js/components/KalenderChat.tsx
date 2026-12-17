@@ -63,7 +63,7 @@ const WELCOME_MESSAGE: ChatMessage = {
     timestamp: 'Siap',
 };
 
-export default function KalenderChat({ context, dataset: propDataset, onSendMessage }: ChatCalendarContext) {
+export default function KalenderChat({ context, dataset: propDataset, onSendMessage }: KalenderChatProps) {
     const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
     const [draft, setDraft] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -252,10 +252,11 @@ export default function KalenderChat({ context, dataset: propDataset, onSendMess
                             type="button"
                             onClick={() => setShowDatasetPanel((open) => !open)}
                             aria-expanded={showDatasetPanel}
-                            className={`rounded border px-2 py-1 text-[11px] font-medium transition ${showDatasetPanel
+                            className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
+                                showDatasetPanel
                                     ? 'border-[#f5c400] bg-[#f5c400] text-[#0c3f86]'
                                     : 'border-white/25 text-white/90 hover:bg-white/10'
-                                }`}
+                            }`}
                         >
                             Dataset
                         </button>
@@ -321,10 +322,11 @@ export default function KalenderChat({ context, dataset: propDataset, onSendMess
 
                     {datasetNotice ? (
                         <p
-                            className={`mt-1.5 rounded px-2 py-1 font-medium ${datasetNotice.type === 'error'
+                            className={`mt-1.5 rounded px-2 py-1 font-medium ${
+                                datasetNotice.type === 'error'
                                     ? 'bg-[#fef3f2] text-[#b42318]'
                                     : 'bg-emerald-50 text-emerald-800'
-                                }`}
+                            }`}
                         >
                             {datasetNotice.text}
                         </p>
@@ -339,10 +341,11 @@ export default function KalenderChat({ context, dataset: propDataset, onSendMess
                     return (
                         <div key={message.id} className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
                             <div
-                                className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line shadow-xs ${isUser
+                                className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line shadow-xs ${
+                                    isUser
                                         ? 'rounded-br-sm bg-[#0c3f86] text-white'
                                         : 'rounded-bl-sm bg-white text-[#1c2430] ring-1 ring-[#e2e7ef]'
-                                    }`}
+                                }`}
                             >
                                 <RichChatText text={message.content} />
                             </div>
@@ -474,8 +477,8 @@ async function buildBotReply(
     const targetRerainan = isCurrentView
         ? context.rerainan
         : targetMonthDays
-            .filter((day) => day.inMonth && day.rahinan.length > 0)
-            .flatMap((day) => day.rahinan.map((name) => ({ day, name })));
+              .filter((day) => day.inMonth && day.rahinan.length > 0)
+              .flatMap((day) => day.rahinan.map((name) => ({ day, name })));
 
     const templateContext = {
         year: targetYear,
@@ -615,10 +618,11 @@ async function buildBotReply(
         const paragraphs = [
             `${describeDayNatural(targetDay)} berada di bawah lindungan **Bhatara ${bhatara}** dengan fase **${phaseLabel(targetDay)}** dan **Ingkel ${targetDay.ingkel}**.`,
             `**Wewaran lengkap:** ${joinNaturalList(wewaran(targetDay))}.`,
-            `**Padewasan:** kondisi hari tergolong **${dewasaEval.verdict}** (${dewasaEval.ayu
-                .map((rule) => rule.nama)
-                .slice(0, 2)
-                .join(', ') || 'netral'
+            `**Padewasan:** kondisi hari tergolong **${dewasaEval.verdict}** (${
+                dewasaEval.ayu
+                    .map((rule) => rule.nama)
+                    .slice(0, 2)
+                    .join(', ') || 'netral'
             }).`,
         ];
 
