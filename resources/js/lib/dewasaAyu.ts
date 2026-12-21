@@ -46,44 +46,99 @@ const ACTIVITY_PATTERNS: Array<{ key: string; label: string; terms: string[] }> 
     {
         key: 'usaha',
         label: 'membuka usaha / berdagang',
-        terms: ['usaha', 'dagang', 'toko', 'bisnis', 'jualan', 'niaga'],
+        terms: ['usaha', 'dagang', 'toko', 'warung', 'kedai', 'bisnis', 'jualan', 'niaga', 'lapak', 'startup', 'umkm'],
     },
-    { key: 'rumah', label: 'membangun / pindah rumah', terms: ['rumah', 'bangun', 'renovasi', 'pindah', 'bangunan'] },
-    { key: 'pernikahan', label: 'pernikahan (pawiwahan)', terms: ['nikah', 'kawin', 'pawiwahan', 'wiwaha', 'lamaran'] },
-    { key: 'potong rambut', label: 'potong rambut', terms: ['potong rambut', 'cukur', 'pangkas', 'gunting rambut'] },
+    {
+        key: 'perdagangan',
+        label: 'perdagangan / transaksi keuangan',
+        terms: ['perdagangan', 'jual beli', 'transaksi', 'kontrak', 'investasi', 'keuangan'],
+    },
+    {
+        key: 'rumah',
+        label: 'membangun / pindah rumah',
+        terms: ['rumah', 'bangun', 'renovasi', 'pindah', 'bangunan', 'ngecor', 'atap', 'pindahan'],
+    },
+    {
+        key: 'pernikahan',
+        label: 'pernikahan (pawiwahan)',
+        terms: ['pernikahan', 'nikah', 'kawin', 'pawiwahan', 'wiwaha', 'lamaran', 'tunangan', 'restu', 'camer'],
+    },
+    {
+        key: 'potong rambut',
+        label: 'potong rambut',
+        terms: ['potong rambut', 'cukur', 'pangkas', 'gunting rambut'],
+    },
+    {
+        key: 'pitra yadnya',
+        label: 'upacara pitra yadnya / penguburan',
+        terms: ['pitra yadnya', 'penguburan', 'atiwa', 'pemakaman', 'kremasi'],
+    },
     {
         key: 'yadnya',
         label: 'upacara / persembahyangan',
-        terms: ['yadnya', 'sembahyang', 'piodalan', 'upacara', 'pura'],
+        terms: ['yadnya', 'sembahyang', 'piodalan', 'upacara', 'pura', 'penyucian', 'dewa yadnya', 'manusa yadnya'],
     },
     {
         key: 'pertanian',
         label: 'pertanian / bercocok tanam',
-        terms: ['tanam', 'menanam', 'pertanian', 'sawah', 'kebun'],
+        terms: ['tanam', 'menanam', 'pertanian', 'sawah', 'kebun', 'bertani', 'berkebun', 'panen', 'bibit'],
     },
-    { key: 'pekerjaan', label: 'pekerjaan / karier', terms: ['kerja', 'lamar', 'karier', 'karir', 'jabatan'] },
-    { key: 'perjalanan', label: 'bepergian / perjalanan', terms: ['perjalanan', 'bepergian', 'pergi', 'merantau'] },
+    {
+        key: 'ternak',
+        label: 'beternak / memelihara hewan',
+        terms: ['ternak', 'beternak', 'hewan', 'unggas', 'sapi', 'babi', 'ayam', 'bebek'],
+    },
+    {
+        key: 'perikanan',
+        label: 'perikanan / melaut',
+        terms: ['perikanan', 'ikan', 'tambak', 'kolam', 'melaut', 'mancing', 'nelayan'],
+    },
+    {
+        key: 'pekerjaan',
+        label: 'pekerjaan / karier',
+        terms: ['kerja', 'lamar', 'karier', 'karir', 'jabatan', 'interview', 'wawancara'],
+    },
+    {
+        key: 'perjalanan',
+        label: 'bepergian / perjalanan',
+        terms: ['perjalanan', 'bepergian', 'pergi', 'merantau', 'mudik', 'traveling', 'berangkat'],
+    },
+    {
+        key: 'perkumpulan',
+        label: 'perkumpulan / rapat / gotong royong',
+        terms: ['perkumpulan', 'rapat', 'meeting', 'organisasi', 'komunitas', 'gotong royong'],
+    },
 ];
 
 export function detectActivityIntent(query: string): { key: string; label: string } | null {
     const normalized = normalizeIndonesian(query);
-    const tokens = normalized.split(' ');
+    const tokens = normalized.split(' ').filter(Boolean);
     const stems = tokens.map(stemIndonesianWord);
 
     for (const pattern of ACTIVITY_PATTERNS) {
         const matched = pattern.terms.some((term) => {
-            if (normalized.includes(term)) {
-                return true;
-            }
-
             if (term.includes(' ')) {
-                return false;
+                const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+                return new RegExp(`\\b${escaped}\\b`).test(normalized);
             }
 
             const termStem = stemIndonesianWord(term);
 
             return tokens.some((tok, idx) => {
-                return tok === term || stems[idx] === termStem || bigramSimilarity(tok, term) >= 0.8;
+                if (tok === term) {
+                    return true;
+                }
+
+                // Only match stems or typos when both words are substantial to prevent collisions like "nak" vs "ternak"
+                if (tok.length >= 5 && term.length >= 5) {
+                    if (stems[idx] === termStem && termStem.length >= 4) {
+                        return true;
+                    }
+
+                    return bigramSimilarity(tok, term) >= 0.85;
+                }
+
+                return false;
             });
         });
 

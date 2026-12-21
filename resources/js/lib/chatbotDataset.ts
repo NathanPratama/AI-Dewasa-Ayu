@@ -1,6 +1,6 @@
 import defaultDatasetRaw from '@/data/chatbotDataset.json';
 import { MONTHS, formatDateId, type BaliDay } from '@/lib/calendar';
-import { bigramSimilarity, normalizeIndonesian, stemIndonesianWord, tokenizeNlp } from '@/lib/nlp';
+import { normalizeIndonesian, stemIndonesianWord, tokenizeNlp, wordSimilarity } from '@/lib/nlp';
 
 export interface DatasetEntry {
     id: string;
@@ -16,7 +16,73 @@ export interface DatasetMatch {
     score: number;
 }
 
+export const DATASET_STORAGE_KEY = 'kalenderbali:custom-dataset:v1';
+
 export const DEFAULT_DATASET: DatasetEntry[] = normalizeEntries(defaultDatasetRaw);
+
+export interface StoredDatasetState {
+    name: string;
+    entries: DatasetEntry[];
+}
+
+export function loadCustomDatasetState(): StoredDatasetState | null {
+    if (typeof window === 'undefined') {
+        return null;
+    }
+
+    try {
+        const saved = window.localStorage.getItem(DATASET_STORAGE_KEY);
+
+        if (!saved) {
+            return null;
+        }
+
+        const parsed = JSON.parse(saved) as { name?: unknown; entries?: unknown };
+
+        if (!Array.isArray(parsed.entries)) {
+            return null;
+        }
+
+        const entries = normalizeEntries(parsed.entries);
+
+        if (entries.length === 0) {
+            return null;
+        }
+
+        return {
+            name: typeof parsed.name === 'string' && parsed.name.trim() ? parsed.name.trim() : 'Dataset Kustom',
+            entries,
+        };
+    } catch {
+        return null;
+    }
+}
+
+export function saveCustomDatasetState(name: string, entries: DatasetEntry[]): void {
+    if (typeof window === 'undefined') {
+        return;
+    }
+
+    window.localStorage.setItem(DATASET_STORAGE_KEY, JSON.stringify({ name, entries }));
+}
+
+export function clearCustomDatasetState(): void {
+    if (typeof window === 'undefined') {
+        return;
+    }
+
+    window.localStorage.removeItem(DATASET_STORAGE_KEY);
+}
+
+export function downloadSampleDatasetJson(entries: DatasetEntry[] = DEFAULT_DATASET): void {
+    const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'chatbot-dataset-contoh.json';
+    link.click();
+    URL.revokeObjectURL(url);
+}
 
 export function parseDatasetFile(filename: string, content: string): DatasetEntry[] {
     const lower = filename.toLowerCase();
@@ -45,6 +111,91 @@ export function parseDatasetFile(filename: string, content: string): DatasetEntr
     return entries;
 }
 
+interface DatasetIndex {
+    idf: Map<string, number>;
+    prepared: Array<{
+        entry: DatasetEntry;
+        patterns: Array<{
+            normalized: string;
+            tokens: string[];
+            stems: string[];
+            bigrams: Set<string>;
+        }>;
+        keywords: Array<{
+            normalized: string;
+            tokens: string[];
+            stems: string[];
+        }>;
+    }>;
+}
+
+const datasetIndexCache = new WeakMap<DatasetEntry[], DatasetIndex>();
+
+function getDatasetIndex(dataset: DatasetEntry[]): DatasetIndex {
+    const cached = datasetIndexCache.get(dataset);
+    if (cached) {
+        return cached;
+    }
+
+    const df = new Map<string, number>();
+    const prepared = dataset.map((entry) => {
+        const entryStems = new Set<string>();
+
+        const patterns = entry.pertanyaan
+            .map((pattern) => {
+                const normalized = normalizeIndonesian(pattern);
+                if (!normalized) return null;
+                const tokens = tokenizeNlp(normalized, true);
+                const stems = tokens.map(stemIndonesianWord);
+                for (const s of stems) entryStems.add(s);
+                return {
+                    normalized,
+                    tokens,
+                    stems,
+                    bigrams: buildTokenBigrams(stems),
+                };
+            })
+            .filter((item): item is NonNullable<typeof item> => item !== null);
+
+        const seenKeywords = new Set<string>();
+        const keywords = (entry.kataKunci ?? [])
+            .map((kw) => {
+                const normalized = normalizeIndonesian(kw);
+                if (!normalized || seenKeywords.has(normalized)) return null;
+                seenKeywords.add(normalized);
+                const tokens = tokenizeNlp(normalized, true);
+                const stems = tokens.map(stemIndonesianWord);
+                for (const s of stems) entryStems.add(s);
+                return { normalized, tokens, stems };
+            })
+            .filter((item): item is NonNullable<typeof item> => item !== null);
+
+        for (const stem of entryStems) {
+            df.set(stem, (df.get(stem) ?? 0) + 1);
+        }
+
+        return { entry, patterns, keywords };
+    });
+
+    const n = Math.max(dataset.length, 1);
+    const idf = new Map<string, number>();
+    for (const [stem, count] of df.entries()) {
+        idf.set(stem, Math.log((n + 1) / (count + 1)) + 0.5);
+    }
+
+    const index: DatasetIndex = { idf, prepared };
+    datasetIndexCache.set(dataset, index);
+    return index;
+}
+
+function buildTokenBigrams(tokens: string[]): Set<string> {
+    const set = new Set<string>();
+    for (let i = 0; i < tokens.length - 1; i++) {
+        set.add(`${tokens[i]}_${tokens[i + 1]}`);
+    }
+    return set;
+}
+
 export function matchDatasetEntry(
     query: string,
     dataset: DatasetEntry[],
@@ -59,15 +210,18 @@ export function matchDatasetEntry(
 
     const queryTokens = tokenizeNlp(normalizedQuery, true);
     const queryStems = queryTokens.map(stemIndonesianWord);
+    const queryBigrams = buildTokenBigrams(queryStems);
+    const index = getDatasetIndex(dataset);
+
     let bestEntry: DatasetEntry | null = null;
     let bestScore = 0;
 
-    for (const entry of dataset) {
-        const score = scoreEntry(normalizedQuery, queryTokens, queryStems, entry);
+    for (const item of index.prepared) {
+        const score = scorePreparedEntry(normalizedQuery, queryTokens, queryStems, queryBigrams, item, index.idf);
 
         if (score > bestScore) {
             bestScore = score;
-            bestEntry = entry;
+            bestEntry = item.entry;
         }
     }
 
@@ -85,79 +239,99 @@ export function matchDatasetEntry(
     };
 }
 
-function scoreEntry(normalizedQuery: string, queryTokens: string[], queryStems: string[], entry: DatasetEntry): number {
+function scorePreparedEntry(
+    normalizedQuery: string,
+    queryTokens: string[],
+    queryStems: string[],
+    queryBigrams: Set<string>,
+    item: DatasetIndex['prepared'][number],
+    idf: Map<string, number>,
+): number {
     let patternBest = 0;
 
-    for (const pattern of entry.pertanyaan) {
-        const normalizedPattern = normalizeIndonesian(pattern);
-
-        if (!normalizedPattern) {
-            continue;
-        }
-
-        if (normalizedQuery === normalizedPattern) {
+    for (const pattern of item.patterns) {
+        if (normalizedQuery === pattern.normalized) {
             return 1;
         }
 
         if (
             normalizedQuery.length >= 4 &&
-            normalizedPattern.length >= 4 &&
-            (normalizedQuery.includes(normalizedPattern) || normalizedPattern.includes(normalizedQuery))
+            pattern.normalized.length >= 4 &&
+            (normalizedQuery.includes(pattern.normalized) || pattern.normalized.includes(normalizedQuery))
         ) {
             const lengthRatio =
-                Math.min(normalizedQuery.length, normalizedPattern.length) /
-                Math.max(normalizedQuery.length, normalizedPattern.length);
+                Math.min(normalizedQuery.length, pattern.normalized.length) /
+                Math.max(normalizedQuery.length, pattern.normalized.length);
 
-            patternBest = Math.max(patternBest, 0.72 + lengthRatio * 0.23);
+            const base = pattern.tokens.length >= 3 ? 0.85 : 0.74;
+            patternBest = Math.max(patternBest, base + lengthRatio * 0.13);
             continue;
         }
 
-        const patternTokens = tokenizeNlp(normalizedPattern, true);
-
-        if (patternTokens.length === 0 || queryTokens.length === 0) {
+        if (pattern.tokens.length === 0 || queryTokens.length === 0) {
             continue;
         }
 
-        const patternStems = patternTokens.map(stemIndonesianWord);
-        const overlap = fuzzyTokenOverlap(queryTokens, queryStems, patternTokens, patternStems);
+        const { matchedWeight, targetWeight } = weightedFuzzyTokenOverlap(
+            queryTokens,
+            queryStems,
+            pattern.tokens,
+            pattern.stems,
+            idf,
+        );
 
-        if (overlap > 0) {
-            const recall = overlap / patternTokens.length;
-            const precision = overlap / queryTokens.length;
-            const f1 = (2 * recall * precision) / (recall + precision);
+        if (matchedWeight > 0 && targetWeight > 0) {
+            const weightedRecall = matchedWeight / targetWeight;
+            const rawPrecision = Math.min(1, matchedWeight / Math.max(queryTokens.length, 1));
+            let combined = weightedRecall * 0.58 + rawPrecision * 0.32;
 
-            patternBest = Math.max(patternBest, f1 * 0.88);
+            if (pattern.bigrams.size > 0 && queryBigrams.size > 0) {
+                let bigramHits = 0;
+                for (const bg of pattern.bigrams) {
+                    if (queryBigrams.has(bg)) bigramHits += 1;
+                }
+                if (bigramHits > 0) {
+                    combined += Math.min(0.1, (bigramHits / pattern.bigrams.size) * 0.1);
+                }
+            }
+
+            patternBest = Math.max(patternBest, Math.min(0.95, combined));
         }
     }
 
     let keywordScore = 0;
-    const keywords = entry.kataKunci ?? [];
+    if (item.keywords.length > 0) {
+        let weightedHits = 0;
+        let hitCount = 0;
 
-    if (keywords.length > 0) {
-        let hits = 0;
-
-        for (const keyword of keywords) {
-            const normalizedKeyword = normalizeIndonesian(keyword);
-
-            if (!normalizedKeyword) {
-                continue;
-            }
-
-            if (normalizedQuery.includes(normalizedKeyword)) {
-                hits += 1;
-            } else {
-                const keywordTokens = tokenizeNlp(normalizedKeyword, true);
-                const keywordStems = keywordTokens.map(stemIndonesianWord);
-                const overlap = fuzzyTokenOverlap(queryTokens, queryStems, keywordTokens, keywordStems);
-
-                if (keywordTokens.length > 0 && overlap >= keywordTokens.length * 0.8) {
-                    hits += 0.85;
+        for (const kw of item.keywords) {
+            if (normalizedQuery.includes(kw.normalized)) {
+                const kwWeight =
+                    kw.stems.reduce((sum, s) => sum + (idf.get(s) ?? 1.0), 0) / Math.max(kw.stems.length, 1);
+                weightedHits += Math.min(1.6, Math.max(0.7, kwWeight * 0.65));
+                hitCount += 1;
+            } else if (kw.tokens.length > 0) {
+                const { matchedWeight, targetWeight } = weightedFuzzyTokenOverlap(
+                    queryTokens,
+                    queryStems,
+                    kw.tokens,
+                    kw.stems,
+                    idf,
+                );
+                if (targetWeight > 0 && matchedWeight / targetWeight >= 0.8) {
+                    weightedHits += 0.85;
+                    hitCount += 1;
                 }
             }
         }
 
-        if (hits > 0) {
-            keywordScore = Math.min(0.9, 0.48 + (hits / Math.min(keywords.length, 2)) * 0.4);
+        if (hitCount > 0) {
+            const base = hitCount >= 2 ? 0.54 : 0.4;
+            const maxCap = hitCount >= 2 ? 0.84 : 0.72;
+            keywordScore = Math.min(
+                maxCap,
+                base + (weightedHits / Math.max(Math.min(item.keywords.length, 3), 1.5)) * 0.3,
+            );
         }
     }
 
@@ -391,17 +565,22 @@ function normalizeText(value: string): string {
         .trim();
 }
 
-function fuzzyTokenOverlap(
+function weightedFuzzyTokenOverlap(
     queryTokens: string[],
     queryStems: string[],
     targetTokens: string[],
     targetStems: string[],
-): number {
-    let score = 0;
+    idf: Map<string, number>,
+): { matchedWeight: number; targetWeight: number } {
+    let matchedWeight = 0;
+    let targetWeight = 0;
 
     for (let i = 0; i < targetTokens.length; i++) {
         const tWord = targetTokens[i];
         const tStem = targetStems[i];
+        const weight = idf.get(tStem) ?? 1.0;
+        targetWeight += weight;
+
         let best = 0;
 
         for (let j = 0; j < queryTokens.length; j++) {
@@ -410,15 +589,15 @@ function fuzzyTokenOverlap(
                 break;
             }
 
-            const sim = Math.max(bigramSimilarity(queryTokens[j], tWord), bigramSimilarity(queryStems[j], tStem));
+            const sim = Math.max(wordSimilarity(queryTokens[j], tWord), wordSimilarity(queryStems[j], tStem));
 
             if (sim >= 0.78) {
-                best = Math.max(best, sim * 0.9);
+                best = Math.max(best, sim * 0.92);
             }
         }
 
-        score += best;
+        matchedWeight += best * weight;
     }
 
-    return score;
+    return { matchedWeight, targetWeight };
 }

@@ -1,27 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 
-import {
-    BHATARA,
-    MONTHS,
-    buildMonth,
-    formatCivil,
-    formatDateId,
-    phaseLabel,
-    readDay,
-    wewaran,
-    type BaliDay,
-} from '@/lib/calendar';
-import { DEFAULT_DATASET, matchDatasetEntry, parseDatasetFile, type DatasetEntry } from '@/lib/chatbotDataset';
-import {
-    detectActivityIntent,
-    evaluateDewasaDay,
-    evaluateDewasaMonth,
-    formatDewasaDayReport,
-    formatDewasaMonthReport,
-} from '@/lib/dewasaAyu';
-import { getImportantDaysForDate, getMonthImportantDays, type MonthImportantDays } from '@/lib/importantDays';
-import { analyzeQuery, describeDayNatural, joinNaturalList, pickNaturalPhrase } from '@/lib/nlp';
-import { rahinanNote } from '@/lib/rahinan';
+import { MONTHS, formatCivil, type BaliDay } from '@/lib/calendar';
+import { buildBotReply, createConversationMemory, type ChatCalendarContext } from '@/lib/chatEngine';
+import { DEFAULT_DATASET, loadCustomDatasetState, type DatasetEntry } from '@/lib/chatbotDataset';
+
+export type { ChatCalendarContext };
+
+export interface ScheduleItem {
+    id: string;
+    dateKey: string;
+    time: string;
+    text: string;
+    done: boolean;
+}
+
+export interface ChatReplyContext {
+    dateKey: string;
+    label: string;
+    subtitle?: string;
+}
 
 export interface ChatMessage {
     id: string;
@@ -29,27 +26,27 @@ export interface ChatMessage {
     content: string;
     timestamp: string;
     source?: string;
-}
-
-export interface ChatCalendarContext {
-    year: number;
-    month: number;
-    days: BaliDay[];
-    selectedDay: BaliDay | null;
-    rerainan: Array<{ day: BaliDay; name: string }>;
-    importantDays: MonthImportantDays;
+    replyContext?: ChatReplyContext;
+    suggestions?: string[];
 }
 
 interface KalenderChatProps {
     context: ChatCalendarContext;
+    replyDay?: BaliDay | null;
+    onClearReplyDay?: () => void;
     dataset?: DatasetEntry[];
     onSendMessage?: (message: string, context: ChatCalendarContext) => Promise<string>;
+    schedulesByDate?: Record<string, ScheduleItem[]>;
+    onAddSchedule?: (dateKey: string, time: string, text: string) => void;
+    onToggleSchedule?: (dateKey: string, id: string) => void;
+    onDeleteSchedule?: (dateKey: string, id: string) => void;
 }
 
-const STORAGE_KEY = 'kalenderbali:custom-dataset:v1';
+const SCHEDULE_STORAGE_KEY = 'kalenderbali:schedules:v1';
 
 const QUICK_PROMPTS = [
-    'Dewasa ayu bulan ini',
+    'Cek Dewasa Ayu hari ini',
+    'Hari baik membuka usaha',
     'Dewasa ayu tanggal terpilih',
     'Rerainan bulan ini',
     'Hari libur & penting',
@@ -63,42 +60,68 @@ const WELCOME_MESSAGE: ChatMessage = {
     timestamp: 'Siap',
 };
 
-export default function KalenderChat({ context, dataset: propDataset, onSendMessage }: KalenderChatProps) {
+export default function KalenderChat({
+    context,
+    replyDay,
+    onClearReplyDay,
+    dataset: propDataset,
+    onSendMessage,
+    schedulesByDate: propSchedulesByDate,
+    onAddSchedule,
+    onToggleSchedule,
+    onDeleteSchedule,
+}: KalenderChatProps) {
+    const [activeTab, setActiveTab] = useState<'chatbot' | 'jadwal'>('chatbot');
     const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
     const [draft, setDraft] = useState('');
     const [isTyping, setIsTyping] = useState(false);
-    const [showDatasetPanel, setShowDatasetPanel] = useState(false);
     const [customDataset, setCustomDataset] = useState<DatasetEntry[] | null>(null);
-    const [datasetName, setDatasetName] = useState<string | null>(null);
-    const [datasetNotice, setDatasetNotice] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
+
+    const [internalSchedules, setInternalSchedules] = useState<Record<string, ScheduleItem[]>>({});
+    const [scheduleTime, setScheduleTime] = useState('');
+    const [scheduleText, setScheduleText] = useState('');
 
     const listRef = useRef<HTMLDivElement | null>(null);
-    const fileInputRef = useRef<HTMLInputElement | null>(null);
     const answerCursorRef = useRef<Map<string, number>>(new Map());
+    const memoryRef = useRef(createConversationMemory());
 
     const activeDataset = propDataset ?? customDataset ?? DEFAULT_DATASET;
-    const isCustomLoaded = !propDataset && customDataset !== null;
+    const activeReplyDay = replyDay !== undefined ? replyDay : (context.replyDay ?? null);
+    const replyPreview = activeReplyDay ? formatReplyContext(activeReplyDay) : null;
+
+    const schedulesMap = propSchedulesByDate ?? internalSchedules;
+    const selectedDateKey = context.selectedDay?.key ?? '';
+    const selectedSchedules = selectedDateKey ? (schedulesMap[selectedDateKey] ?? []) : [];
 
     useEffect(() => {
-        if (propDataset || typeof window === 'undefined') {
+        if (propSchedulesByDate || typeof window === 'undefined') {
             return;
         }
 
         try {
-            const saved = window.localStorage.getItem(STORAGE_KEY);
+            const saved = window.localStorage.getItem(SCHEDULE_STORAGE_KEY);
 
-            if (!saved) {
-                return;
-            }
+            if (saved) {
+                const parsed = JSON.parse(saved) as Record<string, ScheduleItem[]>;
 
-            const parsed = JSON.parse(saved) as { name?: string; entries?: DatasetEntry[] };
-
-            if (Array.isArray(parsed.entries) && parsed.entries.length > 0) {
-                setCustomDataset(parsed.entries);
-                setDatasetName(parsed.name ?? 'Dataset Kustom');
+                if (parsed && typeof parsed === 'object') {
+                    setInternalSchedules(parsed);
+                }
             }
         } catch {
             // Abaikan bila localStorage rusak...
+        }
+    }, [propSchedulesByDate]);
+
+    useEffect(() => {
+        if (propDataset) {
+            return;
+        }
+
+        const stored = loadCustomDatasetState();
+
+        if (stored) {
+            setCustomDataset(stored.entries);
         }
     }, [propDataset]);
 
@@ -115,27 +138,46 @@ export default function KalenderChat({ context, dataset: propDataset, onSendMess
             return;
         }
 
+        const currentReplyDay = activeReplyDay;
+        const replyContext = currentReplyDay ? formatReplyContext(currentReplyDay) : undefined;
+        const requestContext: ChatCalendarContext = {
+            ...context,
+            replyDay: currentReplyDay,
+        };
+
         const userMessage: ChatMessage = {
             id: `user-${Date.now()}`,
             role: 'user',
             content: text,
             timestamp: formatClock(),
+            ...(replyContext ? { replyContext } : {}),
         };
 
         setMessages((prev) => [...prev, userMessage]);
         setDraft('');
+        if (currentReplyDay) {
+            onClearReplyDay?.();
+        }
         setIsTyping(true);
 
         try {
             let replyText: string;
             let source: string | undefined;
+            let suggestions: string[] | undefined;
 
             if (onSendMessage) {
-                replyText = await onSendMessage(text, context);
+                replyText = await onSendMessage(text, requestContext);
             } else {
-                const reply = await buildBotReply(text, context, activeDataset, answerCursorRef.current);
+                const reply = await buildBotReply(
+                    text,
+                    requestContext,
+                    activeDataset,
+                    answerCursorRef.current,
+                    memoryRef.current,
+                );
                 replyText = reply.text;
                 source = reply.source;
+                suggestions = reply.suggestions;
             }
 
             setMessages((prev) => [
@@ -146,6 +188,7 @@ export default function KalenderChat({ context, dataset: propDataset, onSendMess
                     content: replyText,
                     timestamp: formatClock(),
                     source,
+                    suggestions,
                 },
             ]);
         } catch {
@@ -163,259 +206,443 @@ export default function KalenderChat({ context, dataset: propDataset, onSendMess
         }
     }
 
-    async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
-        const file = event.target.files?.[0];
-        event.target.value = '';
-
-        if (!file) {
-            return;
-        }
-
-        try {
-            const raw = await file.text();
-            const entries = parseDatasetFile(file.name, raw);
-
-            setCustomDataset(entries);
-            setDatasetName(file.name);
-            answerCursorRef.current.clear();
-            setDatasetNotice({
-                type: 'ok',
-                text: `Berhasil memuat ${entries.length} entri dari "${file.name}".`,
-            });
-
-            if (typeof window !== 'undefined') {
-                window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ name: file.name, entries }));
-            }
-        } catch (error) {
-            setDatasetNotice({
-                type: 'error',
-                text: error instanceof Error ? error.message : 'Gagal membaca file dataset.',
-            });
-        }
-    }
-
-    function handleResetDataset() {
-        setCustomDataset(null);
-        setDatasetName(null);
-        answerCursorRef.current.clear();
-        setDatasetNotice({
-            type: 'ok',
-            text: `Dataset dikembalikan ke bawaan (${DEFAULT_DATASET.length} entri).`,
-        });
-
-        if (typeof window !== 'undefined') {
-            window.localStorage.removeItem(STORAGE_KEY);
-        }
-    }
-
-    function handleDownloadSample() {
-        const blob = new Blob([JSON.stringify(DEFAULT_DATASET, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'chatbot-dataset-contoh.json';
-        link.click();
-        URL.revokeObjectURL(url);
-    }
-
     function handleResetChat() {
         setMessages([WELCOME_MESSAGE]);
         setDraft('');
+        memoryRef.current = createConversationMemory();
     }
+
+    function updateInternalSchedules(
+        updater: (prev: Record<string, ScheduleItem[]>) => Record<string, ScheduleItem[]>,
+    ) {
+        setInternalSchedules((prev) => {
+            const next = updater(prev);
+
+            if (typeof window !== 'undefined') {
+                window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(next));
+            }
+
+            return next;
+        });
+    }
+
+    function handleAddSchedule(event: React.FormEvent) {
+        event.preventDefault();
+        const trimmed = scheduleText.trim();
+
+        if (!trimmed || !selectedDateKey) {
+            return;
+        }
+
+        if (onAddSchedule) {
+            onAddSchedule(selectedDateKey, scheduleTime, trimmed);
+        } else {
+            const newItem: ScheduleItem = {
+                id: `sched-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                dateKey: selectedDateKey,
+                time: scheduleTime,
+                text: trimmed,
+                done: false,
+            };
+
+            updateInternalSchedules((prev) => ({
+                ...prev,
+                [selectedDateKey]: [...(prev[selectedDateKey] ?? []), newItem],
+            }));
+        }
+
+        setScheduleText('');
+        setScheduleTime('');
+    }
+
+    function handleToggleSchedule(id: string) {
+        if (!selectedDateKey) {
+            return;
+        }
+
+        if (onToggleSchedule) {
+            onToggleSchedule(selectedDateKey, id);
+        } else {
+            updateInternalSchedules((prev) => ({
+                ...prev,
+                [selectedDateKey]: (prev[selectedDateKey] ?? []).map((item) =>
+                    item.id === id ? { ...item, done: !item.done } : item,
+                ),
+            }));
+        }
+    }
+
+    function handleDeleteSchedule(id: string) {
+        if (!selectedDateKey) {
+            return;
+        }
+
+        if (onDeleteSchedule) {
+            onDeleteSchedule(selectedDateKey, id);
+        } else {
+            updateInternalSchedules((prev) => {
+                const filtered = (prev[selectedDateKey] ?? []).filter((item) => item.id !== id);
+                const next = { ...prev };
+
+                if (filtered.length > 0) {
+                    next[selectedDateKey] = filtered;
+                } else {
+                    delete next[selectedDateKey];
+                }
+
+                return next;
+            });
+        }
+    }
+
+    const selectedScheduleHeading = context.selectedDay
+        ? `Jadwal untuk ${context.selectedDay.day} ${MONTHS[context.selectedDay.date.getMonth()].toUpperCase()} ${context.selectedDay.date.getFullYear()}`
+        : 'Jadwal Tanggal Terpilih';
 
     return (
         <section
-            aria-label="Chat Asisten Kalender Bali"
-            className="flex h-[580px] flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-[#d5dbe3] lg:sticky lg:top-6 lg:h-[680px]"
+            aria-label="Sidebar Asisten dan Jadwal Kalender Bali"
+            className="flex h-[600px] flex-col overflow-hidden rounded-2xl border border-[#232C3B] bg-[#131922] lg:sticky lg:top-6 lg:h-[700px]"
         >
-            <header className="flex items-center justify-between gap-2 bg-[#0c3f86] px-4 py-3 text-white">
+            <header className="flex items-center justify-between gap-2 border-b border-[#232C3B] bg-[#131922] px-4 py-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#f5c400] text-xs font-bold text-[#0c3f86]">
+                    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl border border-[#D4A853]/35 bg-[#D4A853]/12 text-xs font-semibold tracking-wider text-[#D4A853]">
                         KB
                     </span>
                     <div className="min-w-0">
-                        <h2 className="truncate text-sm font-semibold leading-tight">Asisten Kalender Bali</h2>
-                        <p className="flex items-center gap-1.5 truncate text-[11px] text-white/80">
-                            <span className="inline-block size-1.5 shrink-0 rounded-full bg-emerald-400" />
-                            <span className="truncate">
-                                {isCustomLoaded
-                                    ? `${datasetName} (${activeDataset.length})`
-                                    : `Dataset Aktif (${activeDataset.length})`}
-                            </span>
+                        <h2 className="truncate text-xs font-semibold tracking-[0.08em] text-[#F1F5F9] uppercase">
+                            ASISTEN KALENDER BALI
+                        </h2>
+                        <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-[#94A3B8]">
+                            <span className="inline-block size-1.5 shrink-0 rounded-full bg-[#4E9F76]" />
+                            <span className="truncate">online — Om Swastyastu</span>
                         </p>
                     </div>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-1.5">
-                    {!propDataset && !onSendMessage ? (
+                {activeTab === 'chatbot' ? (
+                    <div className="flex shrink-0 items-center gap-1.5">
                         <button
                             type="button"
-                            onClick={() => setShowDatasetPanel((open) => !open)}
-                            aria-expanded={showDatasetPanel}
-                            className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                                showDatasetPanel
-                                    ? 'border-[#f5c400] bg-[#f5c400] text-[#0c3f86]'
-                                    : 'border-white/25 text-white/90 hover:bg-white/10'
-                            }`}
+                            onClick={handleResetChat}
+                            className="rounded-lg border border-[#273244] bg-[#18202C] px-2.5 py-1 text-[11px] font-medium text-[#94A3B8] transition hover:border-[#344259] hover:text-[#F1F5F9]"
                         >
-                            Dataset
+                            Reset
                         </button>
-                    ) : null}
-
-                    <button
-                        type="button"
-                        onClick={handleResetChat}
-                        className="rounded border border-white/25 px-2 py-1 text-[11px] font-medium text-white/90 transition hover:bg-white/10"
-                    >
-                        Reset
-                    </button>
-                </div>
-            </header>
-
-            {showDatasetPanel ? (
-                <div className="border-b border-[#d5dbe3] bg-[#eef4fc] px-3.5 py-3 text-xs text-[#1c2430]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="font-semibold text-[#0c3f86]">
-                            Kelola Dataset Bot ({activeDataset.length} entri)
-                        </p>
-                        <div className="flex flex-wrap items-center gap-1.5">
-                            <input
-                                ref={fileInputRef}
-                                type="file"
-                                accept=".json,.csv,application/json,text/csv"
-                                onChange={(event) => void handleFileChange(event)}
-                                className="hidden"
-                            />
-                            <button
-                                type="button"
-                                onClick={() => fileInputRef.current?.click()}
-                                className="rounded bg-[#0c3f86] px-2.5 py-1 font-medium text-white transition hover:bg-[#0a336d]"
-                            >
-                                Upload JSON/CSV
-                            </button>
-                            <button
-                                type="button"
-                                onClick={handleDownloadSample}
-                                className="rounded border border-[#b9cde8] bg-white px-2 py-1 font-medium text-[#0c3f86] transition hover:bg-[#f7f8fa]"
-                            >
-                                Contoh JSON
-                            </button>
-                            {isCustomLoaded ? (
-                                <button
-                                    type="button"
-                                    onClick={handleResetDataset}
-                                    className="rounded border border-[#e3b2b2] bg-white px-2 py-1 font-medium text-[#b42318] transition hover:bg-[#fef3f2]"
-                                >
-                                    Reset Bawaan
-                                </button>
-                            ) : null}
-                        </div>
-                    </div>
-
-                    <p className="mt-1.5 leading-relaxed text-[#475467]">
-                        Unggah <code className="rounded bg-white px-1 py-0.5">.json</code> atau{' '}
-                        <code className="rounded bg-white px-1 py-0.5">.csv</code> (kolom{' '}
-                        <code className="rounded bg-white px-1 py-0.5">pertanyaan</code> &amp;{' '}
-                        <code className="rounded bg-white px-1 py-0.5">jawaban</code>), atau edit langsung{' '}
-                        <code className="rounded bg-white px-1 py-0.5">resources/js/data/chatbotDataset.json</code>.
-                    </p>
-
-                    {datasetNotice ? (
-                        <p
-                            className={`mt-1.5 rounded px-2 py-1 font-medium ${
-                                datasetNotice.type === 'error'
-                                    ? 'bg-[#fef3f2] text-[#b42318]'
-                                    : 'bg-emerald-50 text-emerald-800'
-                            }`}
-                        >
-                            {datasetNotice.text}
-                        </p>
-                    ) : null}
-                </div>
-            ) : null}
-
-            <div ref={listRef} className="flex flex-1 flex-col gap-3 overflow-y-auto bg-[#f7f8fa] p-4">
-                {messages.map((message) => {
-                    const isUser = message.role === 'user';
-
-                    return (
-                        <div key={message.id} className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}>
-                            <div
-                                className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line shadow-xs ${
-                                    isUser
-                                        ? 'rounded-br-sm bg-[#0c3f86] text-white'
-                                        : 'rounded-bl-sm bg-white text-[#1c2430] ring-1 ring-[#e2e7ef]'
-                                }`}
-                            >
-                                <RichChatText text={message.content} />
-                            </div>
-                            <span className="mt-1 px-1 text-[10px] text-[#667085]">
-                                {isUser ? 'Anda' : message.source ? `Asisten (${message.source})` : 'Asisten'} •{' '}
-                                {message.timestamp}
-                            </span>
-                        </div>
-                    );
-                })}
-
-                {isTyping ? (
-                    <div className="flex items-start">
-                        <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-xs text-[#667085] ring-1 ring-[#e2e7ef]">
-                            Mengetik...
-                        </div>
                     </div>
                 ) : null}
+            </header>
+
+            <div className="border-b border-[#232C3B] bg-[#131922] px-3 py-2.5">
+                <div
+                    role="tablist"
+                    aria-label="Mode Sidebar"
+                    className="grid grid-cols-2 gap-1 rounded-xl border border-[#232C3B] bg-[#0B0F17] p-1"
+                >
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'chatbot'}
+                        onClick={() => setActiveTab('chatbot')}
+                        className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                            activeTab === 'chatbot'
+                                ? 'bg-[#D4A853] text-[#0B0F17]'
+                                : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                        }`}
+                    >
+                        Chatbot
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'jadwal'}
+                        onClick={() => setActiveTab('jadwal')}
+                        className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                            activeTab === 'jadwal'
+                                ? 'bg-[#D4A853] text-[#0B0F17]'
+                                : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                        }`}
+                    >
+                        <span>Jadwal</span>
+                        {selectedSchedules.length > 0 ? (
+                            <span
+                                className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold ${
+                                    activeTab === 'jadwal'
+                                        ? 'bg-[#0B0F17]/15 text-[#0B0F17]'
+                                        : 'bg-[#D4A853]/15 text-[#D4A853]'
+                                }`}
+                            >
+                                {selectedSchedules.length}
+                            </span>
+                        ) : null}
+                    </button>
+                </div>
             </div>
 
-            <div className="border-t border-[#e6ebf1] bg-white px-3 pt-2.5 pb-3">
-                <div className="mb-2 flex flex-wrap gap-1.5">
-                    {QUICK_PROMPTS.map((prompt) => (
-                        <button
-                            key={prompt}
-                            type="button"
-                            disabled={isTyping}
-                            onClick={() => void submitText(prompt)}
-                            className="rounded-full border border-[#d5dbe3] bg-[#f7f8fa] px-2.5 py-1 text-[11px] font-medium text-[#1c2430] transition hover:border-[#0c3f86] hover:bg-[#eef4fc] disabled:opacity-50"
-                        >
-                            {prompt}
-                        </button>
-                    ))}
-                </div>
+            {activeTab === 'chatbot' ? (
+                <>
+                    <div ref={listRef} className="flex flex-1 flex-col gap-3 overflow-y-auto bg-[#0E141D] p-4">
+                        {messages.map((message, index) => {
+                            const isUser = message.role === 'user';
+                            const isLatest = index === messages.length - 1;
 
-                <form
-                    onSubmit={(event) => {
-                        event.preventDefault();
-                        void submitText(draft);
-                    }}
-                    className="flex items-end gap-2"
-                >
-                    <label htmlFor="chat-input" className="sr-only">
-                        Tulis pesan ke asisten kalender
-                    </label>
-                    <textarea
-                        id="chat-input"
-                        rows={1}
-                        value={draft}
-                        onChange={(event) => setDraft(event.target.value)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter' && !event.shiftKey) {
+                            return (
+                                <div
+                                    key={message.id}
+                                    className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
+                                >
+                                    <div
+                                        className={`max-w-[88%] rounded-2xl border px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
+                                            isUser
+                                                ? 'rounded-br-sm border-[#D4A853]/35 bg-[#1E2736] text-[#F1F5F9]'
+                                                : 'rounded-bl-sm border-[#273244] bg-[#18202C] text-[#F1F5F9]'
+                                        }`}
+                                    >
+                                        {message.replyContext ? (
+                                            <div className="mb-2 rounded-lg border border-[#273244] border-l-4 border-l-[#D4A853] bg-[#131922] px-2.5 py-1.5 text-left">
+                                                <p className="text-[10px] font-semibold tracking-wide text-[#D4A853]">
+                                                    Konteks Tanggal
+                                                </p>
+                                                <p className="text-xs leading-snug font-medium text-[#F1F5F9]">
+                                                    {message.replyContext.label}
+                                                </p>
+                                                {message.replyContext.subtitle ? (
+                                                    <p className="text-[11px] leading-snug text-[#94A3B8]">
+                                                        {message.replyContext.subtitle}
+                                                    </p>
+                                                ) : null}
+                                            </div>
+                                        ) : null}
+                                        <RichChatText text={message.content} />
+                                    </div>
+                                    {!isUser && isLatest && message.suggestions && message.suggestions.length > 0 ? (
+                                        <div className="mt-2 flex max-w-[90%] flex-wrap gap-1.5">
+                                            {message.suggestions.map((suggestion) => (
+                                                <button
+                                                    key={suggestion}
+                                                    type="button"
+                                                    disabled={isTyping}
+                                                    onClick={() => void submitText(suggestion)}
+                                                    className="rounded-full border border-[#D4A853]/40 bg-[#D4A853]/10 px-2.5 py-1 text-[11px] font-medium text-[#D4A853] transition hover:bg-[#D4A853]/20 disabled:opacity-50"
+                                                >
+                                                    {suggestion}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    ) : null}
+                                    <span className="mt-1 px-1 text-[10px] text-[#94A3B8]">
+                                        {isUser ? 'Anda' : message.source ? `Asisten (${message.source})` : 'Asisten'} •{' '}
+                                        {message.timestamp}
+                                    </span>
+                                </div>
+                            );
+                        })}
+
+                        {isTyping ? (
+                            <div className="flex items-start">
+                                <div className="rounded-2xl rounded-bl-sm border border-[#273244] bg-[#18202C] px-3.5 py-2.5 text-xs text-[#94A3B8]">
+                                    Mengetik...
+                                </div>
+                            </div>
+                        ) : null}
+                    </div>
+
+                    <div className="border-t border-[#232C3B] bg-[#131922] px-3 pt-2.5 pb-3">
+                        <div className="mb-2 flex flex-wrap gap-1.5">
+                            {QUICK_PROMPTS.map((prompt) => (
+                                <button
+                                    key={prompt}
+                                    type="button"
+                                    disabled={isTyping}
+                                    onClick={() => void submitText(prompt)}
+                                    className="rounded-full border border-[#273244] bg-[#18202C] px-2.5 py-1 text-[11px] font-medium text-[#94A3B8] transition hover:border-[#D4A853]/60 hover:bg-[#1F2937] hover:text-[#F1F5F9] disabled:opacity-50"
+                                >
+                                    {prompt}
+                                </button>
+                            ))}
+                        </div>
+
+                        {replyPreview ? (
+                            <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-[#273244] border-l-4 border-l-[#D4A853] bg-[#18202C] px-3 py-2">
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-[11px] leading-tight font-semibold text-[#D4A853]">
+                                        Konteks Tanggal
+                                    </p>
+                                    <p className="truncate text-xs font-medium text-[#F1F5F9]">{replyPreview.label}</p>
+                                    {replyPreview.subtitle ? (
+                                        <p className="truncate text-[11px] text-[#94A3B8]">{replyPreview.subtitle}</p>
+                                    ) : null}
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => onClearReplyDay?.()}
+                                    aria-label="Hapus konteks tanggal"
+                                    className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-base leading-none text-[#94A3B8] transition hover:bg-[#1F2937] hover:text-[#F1F5F9]"
+                                >
+                                    ×
+                                </button>
+                            </div>
+                        ) : null}
+
+                        <form
+                            onSubmit={(event) => {
                                 event.preventDefault();
                                 void submitText(draft);
-                            }
-                        }}
-                        placeholder="Tulis pertanyaan (mis. rerainan, otonan, wuku)..."
-                        className="max-h-24 min-h-[38px] flex-1 resize-none rounded-lg border border-[#d5dbe3] bg-white px-3 py-2 text-sm text-[#1c2430] placeholder:text-[#8a94a6] focus:border-[#0c3f86] focus:outline-none"
-                    />
-                    <button
-                        type="submit"
-                        disabled={!draft.trim() || isTyping}
-                        className="shrink-0 rounded-lg bg-[#0c3f86] px-3.5 py-2 text-sm font-medium text-white transition hover:bg-[#0a336d] disabled:cursor-not-allowed disabled:opacity-50"
+                            }}
+                            className="flex items-end gap-2"
+                        >
+                            <label htmlFor="chat-input" className="sr-only">
+                                Tulis pesan ke asisten kalender
+                            </label>
+                            <textarea
+                                id="chat-input"
+                                rows={1}
+                                value={draft}
+                                onChange={(event) => setDraft(event.target.value)}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter' && !event.shiftKey) {
+                                        event.preventDefault();
+                                        void submitText(draft);
+                                    }
+                                }}
+                                placeholder="Tulis pertanyaan (mis. rerainan, otonan, wuku)..."
+                                className="max-h-24 min-h-[38px] flex-1 resize-none rounded-xl border border-[#273244] bg-[#18202C] px-3 py-2 text-sm text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#D4A853] focus:outline-none"
+                            />
+                            <button
+                                type="submit"
+                                disabled={!draft.trim() || isTyping}
+                                className="shrink-0 rounded-xl bg-[#D4A853] px-3.5 py-2 text-sm font-semibold text-[#0B0F17] transition hover:bg-[#DFB768] disabled:cursor-not-allowed disabled:opacity-45"
+                            >
+                                Kirim
+                            </button>
+                        </form>
+                    </div>
+                </>
+            ) : (
+                <div className="flex flex-1 flex-col overflow-hidden bg-[#0E141D]">
+                    <div className="border-b border-[#232C3B] bg-[#131922] px-4 py-3">
+                        <p className="text-xs font-semibold tracking-wider text-[#D4A853] uppercase">
+                            {selectedScheduleHeading}
+                        </p>
+                        {context.selectedDay ? (
+                            <p className="mt-0.5 text-xs text-[#94A3B8]">
+                                {context.selectedDay.sapta} {context.selectedDay.panca} · Wuku{' '}
+                                {context.selectedDay.wuku} · Sasih {context.selectedDay.sasih}
+                            </p>
+                        ) : null}
+                    </div>
+
+                    <form
+                        onSubmit={handleAddSchedule}
+                        className="flex flex-col gap-2 border-b border-[#232C3B] bg-[#131922] p-3.5"
                     >
-                        Kirim
-                    </button>
-                </form>
-            </div>
+                        <div className="flex items-center gap-2">
+                            <label htmlFor="schedule-time" className="sr-only">
+                                Jam jadwal
+                            </label>
+                            <input
+                                id="schedule-time"
+                                type="time"
+                                value={scheduleTime}
+                                onChange={(event) => setScheduleTime(event.target.value)}
+                                className="w-28 shrink-0 rounded-xl border border-[#273244] bg-[#18202C] px-2.5 py-2 text-xs text-[#F1F5F9] focus:border-[#D4A853] focus:outline-none"
+                            />
+                            <label htmlFor="schedule-note" className="sr-only">
+                                Catatan jadwal
+                            </label>
+                            <input
+                                id="schedule-note"
+                                type="text"
+                                value={scheduleText}
+                                onChange={(event) => setScheduleText(event.target.value)}
+                                placeholder="Tulis catatan / jadwal..."
+                                className="min-w-0 flex-1 rounded-xl border border-[#273244] bg-[#18202C] px-3 py-2 text-sm text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#D4A853] focus:outline-none"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            disabled={!scheduleText.trim() || !selectedDateKey}
+                            className="w-full rounded-xl bg-[#D4A853] px-3.5 py-2 text-xs font-semibold tracking-wide text-[#0B0F17] uppercase transition hover:bg-[#DFB768] disabled:cursor-not-allowed disabled:opacity-45"
+                        >
+                            Tambah
+                        </button>
+                    </form>
+
+                    <div className="flex-1 space-y-2 overflow-y-auto p-4">
+                        {selectedSchedules.length === 0 ? (
+                            <div className="rounded-xl border border-dashed border-[#273244] bg-[#131922] px-4 py-6 text-center">
+                                <p className="text-sm font-medium text-[#F1F5F9]">Belum ada jadwal tersimpan</p>
+                                <p className="mt-1 text-xs text-[#94A3B8]">
+                                    Tambahkan catatan atau pengingat untuk tanggal ini pada formulir di atas.
+                                </p>
+                            </div>
+                        ) : (
+                            selectedSchedules.map((item) => (
+                                <div
+                                    key={item.id}
+                                    className={`flex items-start justify-between gap-2.5 rounded-xl border px-3 py-2.5 transition ${
+                                        item.done ? 'border-[#232C3B] bg-[#131922]/70' : 'border-[#273244] bg-[#18202C]'
+                                    }`}
+                                >
+                                    <button
+                                        type="button"
+                                        onClick={() => handleToggleSchedule(item.id)}
+                                        aria-label={item.done ? 'Tandai belum selesai' : 'Tandai selesai'}
+                                        className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-md border text-xs transition ${
+                                            item.done
+                                                ? 'border-[#4E9F76] bg-[#4E9F76]/20 text-[#4E9F76]'
+                                                : 'border-[#344259] bg-[#131922] text-transparent hover:border-[#D4A853]'
+                                        }`}
+                                    >
+                                        ✓
+                                    </button>
+
+                                    <div className="min-w-0 flex-1">
+                                        {item.time ? (
+                                            <span className="mb-1 inline-block rounded-md border border-[#D4A853]/30 bg-[#D4A853]/12 px-1.5 py-0.5 text-[10px] font-semibold text-[#D4A853]">
+                                                {item.time}
+                                            </span>
+                                        ) : null}
+                                        <p
+                                            className={`text-sm leading-snug break-words ${
+                                                item.done ? 'text-[#94A3B8] line-through' : 'text-[#F1F5F9]'
+                                            }`}
+                                        >
+                                            {item.text}
+                                        </p>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => handleDeleteSchedule(item.id)}
+                                        aria-label="Hapus jadwal"
+                                        className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-base leading-none text-[#94A3B8] transition hover:bg-[#E06C75]/15 hover:text-[#E06C75]"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            ))
+                        )}
+                    </div>
+                </div>
+            )}
         </section>
     );
+}
+
+function formatReplyContext(day: BaliDay): ChatReplyContext {
+    const details = [`${day.sapta} ${day.panca}`, `Wuku ${day.wuku}`, `Sasih ${day.sasih}`];
+
+    if (day.rahinan.length > 0) {
+        details.push(day.rahinan.join(', '));
+    }
+
+    return {
+        dateKey: day.key,
+        label: formatCivil(day.date),
+        subtitle: details.join(' · '),
+    };
 }
 
 function formatClock(): string {
@@ -451,252 +678,4 @@ function RichChatText({ text }: { text: string }) {
             })}
         </>
     );
-}
-
-async function buildBotReply(
-    query: string,
-    context: ChatCalendarContext,
-    dataset: DatasetEntry[],
-    answerCursor: Map<string, number>,
-): Promise<{ text: string; source?: string }> {
-    await new Promise((resolve) => setTimeout(resolve, 200));
-
-    const activity = detectActivityIntent(query);
-    const parsed = analyzeQuery(query, { year: context.year, month: context.month }, activity !== null);
-
-    const targetYear = parsed.dateRef?.year ?? context.year;
-    const targetMonth = parsed.dateRef?.month ?? context.month;
-    const monthLabel = `${MONTHS[targetMonth]} ${targetYear}`;
-    const isCurrentView = targetYear === context.year && targetMonth === context.month;
-
-    const targetMonthDays = isCurrentView ? context.days : buildMonth(targetYear, targetMonth);
-    const targetDay = resolveTargetDay(parsed.dateRef, targetMonthDays, context.selectedDay);
-    const targetImportant = isCurrentView
-        ? context.importantDays
-        : getMonthImportantDays(targetYear, targetMonth, targetMonthDays);
-    const targetRerainan = isCurrentView
-        ? context.rerainan
-        : targetMonthDays
-              .filter((day) => day.inMonth && day.rahinan.length > 0)
-              .flatMap((day) => day.rahinan.map((name) => ({ day, name })));
-
-    const templateContext = {
-        year: targetYear,
-        month: targetMonth,
-        selectedDay: targetDay,
-    };
-
-    const datasetMatch = matchDatasetEntry(query, dataset, templateContext, answerCursor);
-
-    if (parsed.intent === 'definition' && datasetMatch) {
-        return {
-            text: datasetMatch.answer,
-            source: datasetMatch.entry.kategori ?? 'Dataset',
-        };
-    }
-
-    if (!parsed.hasCalendarTarget && datasetMatch && datasetMatch.score >= 0.65) {
-        return {
-            text: datasetMatch.answer,
-            source: datasetMatch.entry.kategori ?? 'Dataset',
-        };
-    }
-
-    if (parsed.intent === 'dewasa_day') {
-        if (!targetDay) {
-            return {
-                text: 'Silakan pilih salah satu tanggal di kalender atau sebutkan tanggal yang ingin dicek (misal *"cek 18 April"*).',
-                source: 'Evaluator Dewasa Ayu',
-            };
-        }
-
-        const evaluation = evaluateDewasaDay(targetDay, activity?.key);
-
-        return {
-            text: formatDewasaDayReport(evaluation, activity?.label),
-            source: 'Evaluator Dewasa Ayu',
-        };
-    }
-
-    if (parsed.intent === 'dewasa_month') {
-        const results = evaluateDewasaMonth(targetMonthDays, activity?.key, 5);
-
-        return {
-            text: formatDewasaMonthReport(monthLabel, results, activity?.label),
-            source: 'Evaluator Dewasa Ayu',
-        };
-    }
-
-    if (parsed.intent === 'next_event' && parsed.targetEvent) {
-        return {
-            text: findNextEvent(targetYear, targetMonth, parsed.targetEvent, answerCursor),
-            source: 'Kalender Bali',
-        };
-    }
-
-    if (parsed.intent === 'rerainan') {
-        if (parsed.dateRef?.day && targetDay) {
-            if (targetDay.rahinan.length === 0) {
-                return {
-                    text: `Pada ${describeDayNatural(targetDay)} tidak ada rerainan khusus yang tercatat.`,
-                    source: 'Kalender Bali',
-                };
-            }
-
-            const notes = targetDay.rahinan.map((name) => `• **${name}** — ${rahinanNote(name)}`);
-
-            return {
-                text: `Pada ${describeDayNatural(targetDay)}, terdapat rerainan berikut:\n\n${notes.join('\n')}`,
-                source: 'Kalender Bali',
-            };
-        }
-
-        if (targetRerainan.length === 0) {
-            return {
-                text: `Pada bulan **${monthLabel}**, tidak ada rerainan yang tercatat.`,
-                source: 'Kalender Bali',
-            };
-        }
-
-        const intro = pickNaturalPhrase(
-            'rerainan-intro',
-            [
-                `Pada bulan **${monthLabel}**, tercatat **${targetRerainan.length} momen rerainan** Bali:`,
-                `Berikut daftar rerainan yang jatuh pada bulan **${monthLabel}**:`,
-            ],
-            answerCursor,
-        );
-        const lines = targetRerainan.map(({ day, name }) => `• **${formatDateId(day.date)}** — ${name}`);
-
-        return {
-            text: `${intro}\n\n${lines.join('\n')}\n\nSebutkan salah satu tanggal (misal *"info 4 April"*) jika ingin melihat detail maknanya.`,
-            source: 'Kalender Bali',
-        };
-    }
-
-    if (parsed.intent === 'important_days') {
-        const parts: string[] = [];
-        const { libur, fakultatif, peringatan } = targetImportant;
-
-        if (libur.length > 0) {
-            parts.push(
-                `**Hari Libur Nasional:**\n${libur.map((item) => `• ${item.dateLabel} — ${item.title}`).join('\n')}`,
-            );
-        }
-        if (fakultatif.length > 0) {
-            parts.push(
-                `**Hari Fakultatif Bali:**\n${fakultatif.map((item) => `• ${item.dateLabel} — ${item.title}`).join('\n')}`,
-            );
-        }
-        if (peringatan.length > 0) {
-            parts.push(
-                `**Hari Peringatan (Nasional & Bali):**\n${peringatan.map((item) => `• ${item.dateLabel} — ${item.title}`).join('\n')}`,
-            );
-        }
-
-        return {
-            text:
-                parts.length > 0
-                    ? `Rangkuman hari penting untuk **${monthLabel}**:\n\n${parts.join('\n\n')}`
-                    : `Belum ada hari libur atau peringatan yang tercatat pada bulan **${monthLabel}**.`,
-            source: 'Kalender Bali',
-        };
-    }
-
-    if (parsed.intent === 'day_info') {
-        if (!targetDay) {
-            return {
-                text: 'Silakan klik salah satu tanggal di kalender atau tuliskan tanggalnya, misalnya *"info 21 April 2026"*.',
-                source: 'Kalender Bali',
-            };
-        }
-
-        const important = getImportantDaysForDate(targetDay, targetImportant);
-        const dewasaEval = evaluateDewasaDay(targetDay);
-        const bhatara = BHATARA[targetDay.wuku] ?? '-';
-
-        const paragraphs = [
-            `${describeDayNatural(targetDay)} berada di bawah lindungan **Bhatara ${bhatara}** dengan fase **${phaseLabel(targetDay)}** dan **Ingkel ${targetDay.ingkel}**.`,
-            `**Wewaran lengkap:** ${joinNaturalList(wewaran(targetDay))}.`,
-            `**Padewasan:** kondisi hari tergolong **${dewasaEval.verdict}** (${
-                dewasaEval.ayu
-                    .map((rule) => rule.nama)
-                    .slice(0, 2)
-                    .join(', ') || 'netral'
-            }).`,
-        ];
-
-        if (targetDay.rahinan.length > 0) {
-            paragraphs.push(
-                `**Rerainan hari ini:**\n${targetDay.rahinan.map((name) => `• **${name}** — ${rahinanNote(name)}`).join('\n')}`,
-            );
-        }
-
-        if (important.length > 0) {
-            paragraphs.push(`**Hari penting:**\n${important.map((item) => `• ${item.title}`).join('\n')}`);
-        }
-
-        return { text: paragraphs.join('\n\n'), source: 'Kalender Bali' };
-    }
-
-    if (datasetMatch) {
-        return {
-            text: datasetMatch.answer,
-            source: datasetMatch.entry.kategori ?? 'Dataset',
-        };
-    }
-
-    const fallbacks = [
-        `Maaf, saya belum menangkap maksud pertanyaan *"${query}"* secara spesifik. Anda bisa bertanya dengan bahasa santai seperti *"kpn galungan?"*, *"hari baik buka usaha bulan ini"*, *"besok ada rerainan apa?"*, atau menambahkannya lewat tombol **Dataset**.`,
-        `Saya belum menemukan jawaban yang cocok di dataset untuk *"${query}"*. Coba tanyakan misalnya *"cek tanggal 18 april"*, *"libur bulan depan"*, atau unggah dataset tanya-jawab Anda di menu **Dataset**.`,
-    ];
-
-    return {
-        text: pickNaturalPhrase('__fallback__', fallbacks, answerCursor),
-    };
-}
-
-function resolveTargetDay(
-    dateRef: { year: number; month: number; day?: number } | null,
-    monthDays: BaliDay[],
-    fallbackDay: BaliDay | null,
-): BaliDay | null {
-    if (!dateRef?.day) {
-        return fallbackDay;
-    }
-
-    const found = monthDays.find((item) => item.inMonth && item.day === dateRef.day);
-
-    if (found) {
-        return found;
-    }
-
-    const candidate = new Date(dateRef.year, dateRef.month, dateRef.day);
-
-    if (candidate.getMonth() === dateRef.month) {
-        return readDay(candidate, true);
-    }
-
-    return fallbackDay;
-}
-
-function findNextEvent(startYear: number, startMonth: number, targetName: string, cursor: Map<string, number>): string {
-    for (let offset = 0; offset < 12; offset++) {
-        const date = new Date(startYear, startMonth + offset, 1);
-        const days = buildMonth(date.getFullYear(), date.getMonth());
-        const match = days.find((day) => day.inMonth && day.rahinan.includes(targetName));
-
-        if (match) {
-            return pickNaturalPhrase(
-                `event-${targetName}`,
-                [
-                    `**${targetName}** berikutnya jatuh pada **${formatCivil(match.date)}** (${formatDateId(match.date)}), bertepatan dengan Wuku ${match.wuku}, Sasih ${match.sasih} (Çaka ${match.saka}).`,
-                    `Berdasarkan kalender Bali, **${targetName}** akan dirayakan pada **${formatCivil(match.date)}** (Wuku ${match.wuku}, Sasih ${match.sasih}).`,
-                ],
-                cursor,
-            );
-        }
-    }
-
-    return `Dalam 12 bulan ke depan dari ${MONTHS[startMonth]} ${startYear}, belum ditemukan tanggal **${targetName}**.`;
 }

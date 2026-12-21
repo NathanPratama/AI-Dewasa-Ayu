@@ -1,5 +1,12 @@
 import { BalineseDate, BalineseDateUtil } from 'balinese-date-js-lib';
 
+export const MIN_YEAR = 2026;
+export const MAX_YEAR = 3000;
+
+export function isSupportedYear(value: number): boolean {
+    return Number.isInteger(value) && value >= MIN_YEAR && value <= MAX_YEAR;
+}
+
 export const MONTHS = [
     'Januari',
     'Februari',

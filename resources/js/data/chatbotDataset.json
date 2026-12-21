@@ -5,27 +5,85 @@
         "pertanyaan": [
             "halo",
             "hai",
+            "hi",
+            "hello",
             "selamat pagi",
             "selamat siang",
             "selamat sore",
             "selamat malam",
-            "om swastyastu"
+            "om swastyastu",
+            "swastyastu",
+            "permisi min",
+            "halo asisten kalender bali",
+            "tes bot",
+            "p halo min"
         ],
-        "kataKunci": ["halo", "hai", "swastyastu", "salam"],
+        "kataKunci": ["halo", "hai", "swastyastu", "salam", "permisi"],
         "jawaban": [
-            "Om Swastyastu! Ada yang ingin Anda tanyakan seputar Kalender Bali ({{bulan}} {{tahun}}), rerainan, atau hari penting?",
-            "Halo! Saya siap membantu membaca informasi wuku, wewaran, rerainan, maupun hari peringatan pada bulan {{bulan}} {{tahun}}.",
-            "Om Swastyastu! Silakan pilih tanggal di kalender atau tulis pertanyaan Anda di sini."
+            "Om Swastyastu! Ada yang ingin Anda tanyakan seputar Kalender Bali ({{bulan}} {{tahun}}), Dewasa Ayu, rerainan, atau hari penting?",
+            "Halo! Saya siap membantu membaca wuku, wewaran, dewasa ayu, rerainan, maupun hari peringatan pada bulan {{bulan}} {{tahun}}.",
+            "Om Swastyastu! Silakan klik salah satu tanggal di kalender atau tulis pertanyaan Anda di sini dengan bahasa santai sekalipun."
+        ]
+    },
+    {
+        "id": "perkenalan-kemampuan",
+        "kategori": "Umum",
+        "pertanyaan": [
+            "kamu bisa apa aja",
+            "fitur asisten ini apa saja",
+            "kamu ai atau bot",
+            "apa yang bisa ditanyakan ke kamu",
+            "bisa bantu apa nih min",
+            "cara pakai asisten kalender bali",
+            "spill kemampuan bot ini dong",
+            "lu ngerti apa aja bro"
+        ],
+        "kataKunci": ["kemampuan", "fitur", "bisa apa", "cara pakai", "bantuan"],
+        "jawaban": [
+            "Saya Asisten Kalender Bali! Anda bisa menanyakan:\n• **Info tanggal & wariga** (Wuku, Wewaran, Bhatara, Ingkel, Sasih, Saka)\n• **Dewasa Ayu** per tanggal atau rekomendasi terbaik sebulan untuk nikah, buka usaha, pindah rumah, cukur rambut, dll.\n• **Jadwal Rerainan & Hari Penting** (Galungan, Nyepi, Purnama, Tilem, Tumpek, libur nasional)\n• **Edukasi & Pelurusan Mitos** tradisi kalender Bali.",
+            "Anda cukup tanya langsung seperti ngobrol biasa—misalnya *\"kapan galungan terdekat?\"*, *\"tanggal bagus buka usaha bulan ini\"*, atau klik tanggal di kalender untuk menjadikannya konteks pertanyaan."
+        ]
+    },
+    {
+        "id": "terima-kasih",
+        "kategori": "Umum",
+        "pertanyaan": [
+            "terima kasih",
+            "makasih ya",
+            "makasih min",
+            "thanks ya",
+            "suwun",
+            "suksma",
+            "matur suksma",
+            "oke mantap makasih",
+            "siap makasih infonya"
+        ],
+        "kataKunci": ["terima kasih", "makasih", "thanks", "suksma", "suwun"],
+        "jawaban": [
+            "Suksma kembali! Semoga informasi Kalender Bali ini bermanfaat. Jika ada tanggal atau dewasa ayu lain yang ingin dicek, silakan tanya kapan saja.",
+            "Matur suksma! Senang bisa membantu. Jangan ragu bertanya lagi seputar wuku, wewaran, atau hari baik lainnya."
         ]
     },
     {
         "id": "pengertian-otonan",
         "kategori": "Tradisi Bali",
-        "pertanyaan": ["apa itu otonan", "jelaskan otonan", "kapan otonan dirayakan", "arti otonan"],
-        "kataKunci": ["otonan", "kelahiran", "pawukon"],
+        "pertanyaan": [
+            "apa itu otonan",
+            "jelaskan otonan",
+            "kapan otonan dirayakan",
+            "arti otonan",
+            "otonan tuh apaan sih",
+            "kenapa otonan setiap 210 hari",
+            "bedanya otonan sama ulang tahun masehi",
+            "cara hitung otonan gimana",
+            "otnan artiny apa",
+            "weton bali namanya apa",
+            "kalau otonan dirayain setahun berapa kali"
+        ],
+        "kataKunci": ["otonan", "kelahiran", "pawukon", "210 hari", "weton"],
         "jawaban": [
-            "Otonan adalah upacara peringatan hari kelahiran dalam tradisi Hindu Bali yang dihitung berdasarkan pertemuan Sapta Wara, Panca Wara, dan Wuku setiap 210 hari (6 bulan Bali).",
-            "Dalam kalender Bali, otonan dirayakan setiap 210 hari sekali saat kombinasi Saptawara, Pancawara, dan Wuku kelahiran seseorang berulang kembali."
+            "Otonan adalah upacara peringatan hari kelahiran dalam tradisi Hindu Bali yang dihitung berdasarkan pertemuan Sapta Wara, Panca Wara, dan Wuku setiap **210 hari** (6 bulan kalender Bali/Pawukon). Karena 210 hari lebih pendek dari tahun Masehi (365 hari), tanggal Masehi otonan terus bergeser setiap perayaan.",
+            "Dalam kalender Bali, otonan dirayakan setiap 210 hari sekali saat kombinasi Saptawara, Pancawara, dan Wuku kelahiran seseorang berulang kembali—berbeda dengan ulang tahun Masehi yang berbasis siklus matahari 365 hari."
         ]
     },
     {
@@ -35,22 +93,70 @@
             "apa makna penjor galungan",
             "kenapa pasang penjor",
             "arti galungan",
-            "makna hari raya galungan"
+            "makna hari raya galungan",
+            "filosofi penjor pas galungan",
+            "penjor itu melambangkan apa sih",
+            "kenapa galungan harus pasang penjor di depan rumah",
+            "galungan sebenernya merayakan apa",
+            "arti galungn dan penjor"
         ],
         "kataKunci": ["penjor", "makna galungan", "arti galungan", "dharma", "adharma"],
         "jawaban": [
-            "Galungan (Buda Kliwon Dungulan) merayakan kemenangan Dharma melawan Adharma. Sehari sebelumnya (Penampahan), umat memasang penjor sebagai simbol syukur dan kemakmuran atas anugerah Sang Hyang Widhi.",
-            "Penjor yang dipasang menjelang Galungan melambangkan Gunung Agung serta ungkapan terima kasih atas hasil bumi yang menopang kehidupan manusia."
+            "**Galungan** (Buda Kliwon Dungulan) merayakan kemenangan Dharma melawan Adharma. Sehari sebelumnya (**Penampahan Galungan**), umat memasang **penjor** dari bambu melengkung berisi hasil bumi sebagai simbol Gunung Agung, wujud syukur, dan kemakmuran atas anugerah Sang Hyang Widhi.",
+            "Penjor yang dipasang menjelang Galungan melambangkan Gunung Agung serta ungkapan terima kasih atas hasil bumi yang menopang kehidupan manusia, sekaligus pengingat kemenangan kebajikan (Dharma)."
+        ]
+    },
+    {
+        "id": "mitos-galungan-setahun-sekali",
+        "kategori": "Hari Raya",
+        "pertanyaan": [
+            "galungan selalu setahun sekali ya",
+            "kok galungan bisa dua kali setahun",
+            "beneran galungan cuma setahun sekali",
+            "kenapa tahun ini galungan dua kali",
+            "galungan ngikutin bulan masehi atau pawukon",
+            "setiap berapa hari sih galungan dirayakan"
+        ],
+        "kataKunci": ["galungan", "dua kali", "210 hari", "setahun sekali"],
+        "jawaban": [
+            "Galungan tidak mengikuti tahun Masehi (365 hari), melainkan siklus **Pawukon 210 hari** (tepatnya pada **Buda Kliwon Wuku Dungulan**). Karena 210 hari lebih singkat dari 365 hari, Galungan bisa jatuh **dua kali dalam satu tahun Masehi**—bukan setahun sekali.",
+            "Faktanya, Galungan berlangsung setiap **210 hari sekali**. Jadi wajar jika di awal tahun dan akhir tahun Masehi yang sama sama-sama ada Hari Raya Galungan."
         ]
     },
     {
         "id": "pengertian-dewasa-ayu",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu dewasa ayu", "maksud dewasa ayu", "hari baik dalam kalender bali"],
-        "kataKunci": ["dewasa", "hari baik", "padewasan"],
+        "pertanyaan": [
+            "apa itu dewasa ayu",
+            "maksud dewasa ayu",
+            "hari baik dalam kalender bali",
+            "padewasan itu apa sih",
+            "kenapa orang bali nyari dewasa ayu",
+            "dewasa ayu sama ala ayuning dewasa bedanya apa",
+            "dws ayu mksdnya apa min",
+            "cara nentuin hari baik di bali gimana"
+        ],
+        "kataKunci": ["dewasa ayu", "padewasan", "ala ayuning dewasa", "hari baik"],
         "jawaban": [
-            "Dewasa Ayu (Padewasan) adalah hari baik yang dipilih berdasarkan perhitungan wuku, wewaran, sasih, penanggal/pangelong, serta ala-ayuning dewasa untuk melaksanakan upacara atau kegiatan penting.",
-            "Dalam tradisi Bali, Dewasa Ayu merujuk pada waktu yang dianggap harmonis untuk memulai pekerjaan, membangun rumah, bertani, atau melangsungkan yadnya."
+            "**Dewasa Ayu (Padewasan)** adalah hari baik yang dipilih berdasarkan perhitungan wuku, wewaran, sasih, penanggal/pangelong, serta ala-ayuning dewasa untuk melaksanakan upacara atau kegiatan penting agar selaras dengan alam dan waktu.",
+            "Dalam wariga Bali, **Ayu** berarti baik/selaras dan **Ala** berarti kurang baik/pantangan. Pemilihan Dewasa Ayu memadukan unsur Wewaran, Wuku, Ingkel, Eka Jala Rsi, Panca Suda, Rakam, hingga fase bulan."
+        ]
+    },
+    {
+        "id": "mitos-dewasa-ayu-pasti-sukses",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "kalau pakai dewasa ayu pasti auto sukses ya",
+            "beneran nikah pas dewasa ayu gak bakal bertengkar",
+            "katanya kalau salah pilih dewasa ayu langsung kena sial",
+            "kalau hari biasa tanpa dewasa ayu berarti gak boleh ngapa ngapain dong",
+            "dewasa ayu itu ramalan nasib atau pedoman",
+            "kalo buka toko pas hari ala pasti bangkrut ya"
+        ],
+        "kataKunci": ["auto sukses", "langsung sial", "pasti bangkrut", "mitos dewasa", "pedoman"],
+        "jawaban": [
+            "Dewasa Ayu bukanlah jaminan instan atau ramalan kaku yang meniadakan usaha manusia. Dalam tradisi Bali, padewasan adalah **ikhtiar penyelarasan waktu** (desa, kala, patra) sebagai pembangun ketenangan batin dan kehati-hatian—tetapi keberhasilan tetap ditentukan oleh persiapan, kerja keras, etika, dan karma baik.",
+            "Tidak serta-merta langsung sial. Apabila situasi mendesak tidak memungkinkan menunggu hari ideal, umat biasanya melakukan penyucian atau memohon petunjuk sulinggih sesuai prinsip *desa, kala, patra* (tempat, waktu, keadaan)."
         ]
     },
     {
@@ -59,182 +165,376 @@
         "pertanyaan": [
             "apa itu kajeng kliwon",
             "beda kajeng kliwon enyitan dan uwudan",
-            "kenapa kajeng kliwon setiap 15 hari"
+            "kenapa kajeng kliwon setiap 15 hari",
+            "kajeng keliwon itu apa sih",
+            "apa arti enyitan dan uwudan",
+            "malam kajeng kliwon itu horor atau hari suci",
+            "katanya pas kajeng kliwon banyak hantu beneran ya",
+            "klo kajeng kliwon ngapain aja biasanya",
+            "kpn kajeng kliwon disebut enyitan"
         ],
-        "kataKunci": ["kajeng", "kliwon", "keliwon", "enyitan", "uwudan"],
+        "kataKunci": ["kajeng kliwon", "kajeng keliwon", "enyitan", "uwudan", "horor"],
         "jawaban": [
-            "Kajeng Kliwon terjadi setiap 15 hari sekali saat Triwara Kajeng bertemu Pancawara Kliwon. Enyitan berlangsung saat bulan menuju purnama (Penanggal), sedangkan Uwudan saat bulan menuju tilem (Pangelong).",
-            "Pada hari Kajeng Kliwon, umat Hindu di Bali menghaturkan segehan dan canang untuk menjaga keharmonisan bhuana agung dan bhuana alit."
+            "**Kajeng Kliwon** terjadi setiap **15 hari sekali** saat Triwara *Kajeng* bertemu Pancawara *Kliwon*. **Enyitan** berlangsung saat bulan menuju purnama (Penanggal), sedangkan **Uwudan** saat bulan menuju tilem (Pangelong).",
+            "Kajeng Kliwon bukanlah malam horor, melainkan hari suci penyucian diri dan pemujaan kepada Sang Hyang Siwa. Umat menghaturkan segehan dan canang untuk menjaga keharmonisan *bhuana agung* (alam) dan *bhuana alit* (diri)."
         ]
     },
     {
         "id": "pengertian-tumpek",
         "kategori": "Rerainan",
-        "pertanyaan": ["apa saja jenis tumpek", "kenapa disebut tumpek", "penjelasan hari tumpek"],
-        "kataKunci": ["tumpek", "saniscara kliwon"],
+        "pertanyaan": [
+            "apa saja jenis tumpek",
+            "kenapa disebut tumpek",
+            "penjelasan hari tumpek",
+            "ada berapa tumpek di kalender bali",
+            "tumpek jatuh setiap hari apa",
+            "beda tumpek landep sama tumpek uduh",
+            "tumpek krulut buat apa sih",
+            "tumpek kandang dan tumpek wayang artinya apa",
+            "tumpek setiap berapa hari"
+        ],
+        "kataKunci": ["tumpek", "saniscara kliwon", "landep", "uduh", "krulut", "kandang", "wayang"],
         "jawaban": [
-            "Tumpek jatuh setiap Saniscara (Sabtu) Kliwon (tiap 35 hari) dan terdiri dari 6 siklus utama: Tumpek Landep, Tumpek Uduh (Wariga), Tumpek Kuningan, Tumpek Krulut, Tumpek Kandang, dan Tumpek Wayang.",
-            "Setiap Tumpek memuliakan ciptaan Tuhan yang berbeda: perkakas (Landep), tumbuhan (Uduh), leluhur (Kuningan), seni/kasih sayang (Krulut), satwa (Kandang), dan seni pewayangan (Wayang)."
+            "**Tumpek** jatuh setiap **Saniscara (Sabtu) Kliwon** (tiap **35 hari** sekali) dan terdiri dari **6 siklus utama**: Tumpek Landep, Tumpek Uduh (Wariga), Tumpek Kuningan, Tumpek Krulut, Tumpek Kandang, dan Tumpek Wayang.",
+            "Masing-masing Tumpek memuliakan ciptaan Tuhan yang berbeda: ketajaman pikiran & perkakas (**Landep**), tumbuhan (**Uduh**), leluhur (**Kuningan**), seni & kasih sayang (**Krulut**), satwa/ternak (**Kandang**), serta seni pewayangan (**Wayang**)."
         ]
     },
     {
         "id": "pengertian-catur-brata",
         "kategori": "Hari Raya",
-        "pertanyaan": ["apa itu catur brata penyepian", "aturan saat nyepi", "pantangan hari nyepi"],
-        "kataKunci": ["catur brata", "penyepian", "pantangan nyepi", "amati geni"],
+        "pertanyaan": [
+            "apa itu catur brata penyepian",
+            "aturan saat nyepi",
+            "pantangan hari nyepi",
+            "larangan pas nyepi apa aja",
+            "amati geni amati karya artinya apa",
+            "kenapa pas nyepi gak boleh nyalain lampu",
+            "pas nyepi boleh main hp gak sih",
+            "nyepi mulai jam berapa sampai jam berapa",
+            "catur brata penyepian ada berapa"
+        ],
+        "kataKunci": ["catur brata", "penyepian", "pantangan nyepi", "amati geni", "amati karya"],
         "jawaban": [
-            "Catur Brata Penyepian terdiri dari 4 pantangan saat Nyepi: Amati Geni (tidak menyalakan api/lampu), Amati Karya (tidak bekerja), Amati Lelungan (tidak bepergian), dan Amati Lelanguan (tidak bersenang-senang).",
-            "Saat Nyepi, umat menjalani Catur Brata Penyepian selama 24 jam penuh mulai fajar untuk introspeksi diri (mulat sarira) dan mengistirahatkan alam."
+            "**Catur Brata Penyepian** terdiri dari 4 pantangan saat Nyepi selama 24 jam (mulai pukul 06.00 pagi hingga 06.00 esok harinya): **Amati Geni** (tidak menyalakan api/lampu), **Amati Karya** (tidak bekerja), **Amati Lelungan** (tidak bepergian), dan **Amati Lelanguan** (tidak bersenang-senang/hiburan).",
+            "Saat Nyepi, umat menghentikan aktivitas duniawi termasuk penggunaan gawai untuk hiburan (Amati Lelanguan) agar alam beristirahat dan diri melakukan introspeksi (*mulat sarira*)."
+        ]
+    },
+    {
+        "id": "mitos-nyepi-tanggal-tetap",
+        "kategori": "Hari Raya",
+        "pertanyaan": [
+            "nyepi selalu tanggal 21 maret ya",
+            "kenapa tanggal nyepi berubah ubah tiap tahun",
+            "nyepi bulan apa sih biasanya",
+            "kok nyepi kadang maret kadang awal april",
+            "nyepi dirayakan pas purnama atau tilem"
+        ],
+        "kataKunci": ["nyepi berubah", "21 maret", "tilem kasanga", "tanggal nyepi"],
+        "jawaban": [
+            "Nyepi **tidak selalu tanggal 21 Maret**. Nyepi jatuh pada **Penanggal Apisan (tanggal 1 bulan baru) Sasih Kedasa**, yaitu tepat **sehari setelah Tilem Sasih Kasanga**. Karena sistem Saka memadukan siklus bulan dengan *Nampih Sasih*, tanggal Masehi Nyepi bergeser setiap tahun (umumnya di bulan Maret atau awal April).",
+            "Nyepi selalu jatuh sehari setelah **Tilem Sasih Kasanga**, sehingga tanggal Masehinya bergeser mengikuti perhitungan lunar Saka Bali."
         ]
     },
     {
         "id": "pengertian-tri-hita-karana",
         "kategori": "Falsafah Bali",
-        "pertanyaan": ["apa itu tri hita karana", "jelaskan tri hita karana"],
+        "pertanyaan": [
+            "apa itu tri hita karana",
+            "jelaskan tri hita karana",
+            "tiga bagian tri hita karana apa saja",
+            "arti parahyangan pawongan palemahan",
+            "hubungan kalender bali sama tri hita karana"
+        ],
         "kataKunci": ["tri hita karana", "parahyangan", "pawongan", "palemahan"],
         "jawaban": [
-            "Tri Hita Karana adalah tiga penyebab kebahagiaan dalam budaya Bali: Parahyangan (harmoni dengan Tuhan), Pawongan (harmoni dengan sesama), dan Palemahan (harmoni dengan alam).",
-            "Nilai Tri Hita Karana tercermin dalam banyak rerainan Bali, seperti Tumpek Uduh dan Tumpek Kandang yang merayakan hubungan harmonis manusia dengan alam (Palemahan)."
+            "**Tri Hita Karana** adalah tiga penyebab kebahagiaan dalam budaya Bali: **Parahyangan** (harmoni dengan Tuhan), **Pawongan** (harmoni dengan sesama manusia), dan **Palemahan** (harmoni dengan alam lingkungan).",
+            "Nilai Tri Hita Karana tercermin nyata dalam rerainan Bali—misalnya Galungan dan Saraswati (Parahyangan), Manis Galungan dan Ngembak Geni (Pawongan), serta Tumpek Uduh dan Tumpek Kandang (Palemahan)."
         ]
     },
     {
         "id": "info-wewaran",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu wewaran", "berapa jenis wewaran", "arti ekawara sampai dasawara"],
-        "kataKunci": ["wewaran", "saptawara", "pancawara", "triwara"],
+        "pertanyaan": [
+            "apa itu wewaran",
+            "berapa jenis wewaran",
+            "arti ekawara sampai dasawara",
+            "sebutkan 10 wewaran dalam kalender bali",
+            "wewaran itu apa sih min",
+            "kenapa hari di bali punya banyak nama kayak ekawara triwara",
+            "urutan wewaran dari 1 sampai 10"
+        ],
+        "kataKunci": ["wewaran", "ekawara", "dasawara", "saptawara", "pancawara", "triwara"],
         "jawaban": [
-            "Wewaran adalah siklus hari dalam kalender Bali dari 1 hingga 10 hari (Ekawara sampai Dasawara). Pada tanggal terpilih ({{tanggal_terpilih}}), wukunya adalah {{wuku}} dengan Sasih {{sasih}}.",
-            "Sistem wewaran memadukan berbagai siklus harian (seperti Triwara, Pancawara, dan Saptawara) untuk menentukan hari suci seperti Kajeng Kliwon, Anggar Kasih, dan Buda Wage."
+            "**Wewaran** adalah sistem siklus hari dalam kalender Bali dari 1 hingga 10 hari: **Ekawara** (1), **Dwiwara** (2), **Triwara** (3), **Caturwara** (4), **Pancawara** (5), **Sadwara** (6), **Saptawara** (7), **Astawara** (8), **Sangawara** (9), dan **Dasawara** (10). Pada tanggal terpilih ({{tanggal_terpilih}}), wukunya adalah **{{wuku}}** dengan Sasih **{{sasih}}**.",
+            "Sistem wewaran memadukan berbagai siklus harian (seperti Triwara, Pancawara, dan Saptawara) untuk menentukan hari suci (seperti Kajeng Kliwon dan Tumpek) serta padewasan."
+        ]
+    },
+    {
+        "id": "detail-triwara-sadwara",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "apa saja nama triwara",
+            "sebutkan dwiwara dan triwara",
+            "apa itu pasah beteng kajeng",
+            "nama nama sadwara apa saja",
+            "urutan caturwara dalam kalender bali",
+            "apa saja astawara sangawara dasawara"
+        ],
+        "kataKunci": ["triwara", "dwiwara", "caturwara", "sadwara", "astawara", "sangawara", "dasawara"],
+        "jawaban": [
+            "Berikut siklus wewaran utama:\n• **Dwiwara:** Menga, Pepet\n• **Triwara:** Pasah, Beteng, Kajeng\n• **Caturwara:** Sri, Laba, Jaya, Menala\n• **Pancawara:** Umanis, Paing, Pon, Wage, Kliwon\n• **Sadwara:** Tungleh, Aryang, Urukung, Paniron, Was, Maulu\n• **Saptawara:** Redite, Soma, Anggara, Buda, Wraspati, Sukra, Saniscara.",
+            "Untuk siklus besar: **Astawara** (Sri, Indra, Guru, Yama, Ludra, Brahma, Kala, Uma), **Sangawara** (Dangu, Jangur, Gigis, Nohan, Ogan, Erangan, Urungan, Tulus, Dadi), dan **Dasawara** (Pandita, Pati, Suka, Duka, Sri, Manuh, Manusa, Raja, Dewa, Raksasa)."
         ]
     },
     {
         "id": "pengertian-ingkel",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu ingkel", "jenis jenis ingkel", "urutan ingkel", "arti ingkel dalam kalender bali"],
-        "kataKunci": ["ingkel", "pantangan"],
+        "pertanyaan": [
+            "apa itu ingkel",
+            "jenis jenis ingkel",
+            "urutan ingkel",
+            "arti ingkel dalam kalender bali",
+            "ingkel berganti setiap berapa hari",
+            "kenapa ada pantangan ingkel",
+            "ingkel saat ini apa ya"
+        ],
+        "kataKunci": ["ingkel", "pantangan ingkel", "42 hari", "enam ingkel"],
         "jawaban": [
-            "Ingkel adalah siklus pantangan yang berganti setiap wuku (7 hari, Redite sampai Saniscara). Ada enam secara berurutan: Wong (manusia), Sato (hewan), Mina (ikan), Manuk (unggas), Taru (pohon/kayu), dan Buku (tanaman beruas).",
-            "Enam ingkel berputar setiap 42 hari: Wong, Sato, Mina, Manuk, Taru, lalu Buku. Pada wuku terpilih ({{wuku}}), perhatikan ingkelnya sebelum memulai pekerjaan yang berkaitan."
+            "**Ingkel** adalah siklus pantangan yang berganti setiap wuku (7 hari, Redite sampai Saniscara). Ada **6 ingkel** berurutan: **Wong** (manusia), **Sato** (hewan), **Mina** (ikan), **Manuk** (unggas), **Taru** (pohon/kayu), dan **Buku** (tanaman beruas).",
+            "Enam ingkel berputar penuh setiap **42 hari** (6 wuku). Pada wuku terpilih (**{{wuku}}**), perhatikan ingkel yang berlaku sebelum memulai pekerjaan atau upacara yang berkaitan."
         ]
     },
     {
         "id": "ingkel-wong",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu ingkel wong", "pantangan ingkel wong", "wuku apa saja ingkel wong"],
+        "pertanyaan": [
+            "apa itu ingkel wong",
+            "pantangan ingkel wong",
+            "wuku apa saja ingkel wong",
+            "pas ingkel wong boleh nikah atau potong rambut gak",
+            "kenapa pas ingkel wong dilarang manusa yadnya"
+        ],
         "kataKunci": ["ingkel wong"],
         "jawaban": [
-            "Ingkel Wong berkaitan dengan manusia. Pada masa ini sebaiknya tidak melaksanakan acara atau yadnya yang berkaitan dengan manusia, misalnya pawiwahan.",
-            "Ingkel Wong jatuh pada wuku Sinta, Wariga, Langkir, Tambir, Bala. Pantangannya: melaksanakan acara atau yadnya yang berkaitan dengan manusia, misalnya pawiwahan."
+            "**Ingkel Wong** berkaitan dengan manusia (*wong*). Pada masa ini sebaiknya tidak melaksanakan acara atau upacara Manusa Yadnya yang berkaitan langsung dengan manusia (seperti pawiwahan/potong rambut).",
+            "Ingkel Wong jatuh pada wuku **Sinta, Wariga, Langkir, Tambir, dan Bala**. Pantangannya: upacara Manusa Yadnya tertentu seperti pawiwahan maupun pangkas rambut."
         ]
     },
     {
         "id": "ingkel-sato",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu ingkel sato", "pantangan ingkel sato", "wuku apa saja ingkel sato"],
-        "kataKunci": ["ingkel sato"],
+        "pertanyaan": [
+            "apa itu ingkel sato",
+            "pantangan ingkel sato",
+            "wuku apa saja ingkel sato",
+            "boleh beli kucing atau anjing pas ingkel sato gak",
+            "ingkel sato artinya apa buat peternak"
+        ],
+        "kataKunci": ["ingkel sato", "kucing", "hewan"],
         "jawaban": [
-            "Ingkel Sato berkaitan dengan hewan. Pada masa ini sebaiknya tidak mulai memelihara atau beternak hewan.",
-            "Ingkel Sato jatuh pada wuku Landep, Warigadean, Medangsia, Medangkungan, Ugu. Pantangannya: mulai memelihara atau beternak hewan."
+            "**Ingkel Sato** berkaitan dengan hewan berkaki empat (*sato*). Pada masa ini sebaiknya tidak mulai memelihara, membeli, atau mengupacarai hewan ternak/peliharaan.",
+            "Ingkel Sato jatuh pada wuku **Landep, Warigadean, Medangsia, Medangkungan, dan Ugu**. Bagi yang hendak mulai beternak atau mengadopsi hewan, biasanya memilih wuku di luar Ingkel Sato."
         ]
     },
     {
         "id": "ingkel-mina",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu ingkel mina", "pantangan ingkel mina", "wuku apa saja ingkel mina"],
-        "kataKunci": ["ingkel mina"],
+        "pertanyaan": [
+            "apa itu ingkel mina",
+            "pantangan ingkel mina",
+            "wuku apa saja ingkel mina",
+            "boleh mancing atau pelihara ikan cupang pas ingkel mina"
+        ],
+        "kataKunci": ["ingkel mina", "ikan"],
         "jawaban": [
-            "Ingkel Mina berkaitan dengan ikan. Pada masa ini sebaiknya tidak mulai memelihara atau menangkap ikan.",
-            "Ingkel Mina jatuh pada wuku Ukir, Julungwangi, Pujut, Matal, Wayang. Pantangannya: mulai memelihara atau menangkap ikan."
+            "**Ingkel Mina** berkaitan dengan ikan (*mina*). Pada masa ini sebaiknya tidak mulai memelihara ikan, menebar benih tambak, atau membuka usaha perikanan.",
+            "Ingkel Mina jatuh pada wuku **Ukir, Julungwangi, Pujut, Matal, dan Wayang**. Pantangannya: mulai beternak ikan atau membuka kolam/tambak baru."
         ]
     },
     {
         "id": "ingkel-manuk",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu ingkel manuk", "pantangan ingkel manuk", "wuku apa saja ingkel manuk"],
-        "kataKunci": ["ingkel manuk"],
+        "pertanyaan": [
+            "apa itu ingkel manuk",
+            "pantangan ingkel manuk",
+            "wuku apa saja ingkel manuk",
+            "ingkel manuk larangannya apa aja"
+        ],
+        "kataKunci": ["ingkel manuk", "unggas"],
         "jawaban": [
-            "Ingkel Manuk berkaitan dengan unggas. Pada masa ini sebaiknya tidak mulai memelihara unggas seperti ayam, bebek, atau burung.",
-            "Ingkel Manuk jatuh pada wuku Kulantir, Sungsang, Pahang, Uye, Klawu. Pantangannya: mulai memelihara unggas seperti ayam, bebek, atau burung."
+            "**Ingkel Manuk** berkaitan dengan unggas/burung (*manuk*). Pada masa ini sebaiknya tidak mulai memelihara atau menjual unggas seperti ayam, bebek, atau burung.",
+            "Ingkel Mina? Bukan—**Ingkel Manuk** jatuh pada wuku **Kulantir, Sungsang, Pahang, Uye, dan Klawu**. Pantangannya berkaitan dengan mulai beternak unggas."
         ]
     },
     {
         "id": "ingkel-taru",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu ingkel taru", "pantangan ingkel taru", "wuku apa saja ingkel taru"],
-        "kataKunci": ["ingkel taru"],
+        "pertanyaan": [
+            "apa itu ingkel taru",
+            "pantangan ingkel taru",
+            "wuku apa saja ingkel taru",
+            "kenapa pas ingkel taru dilarang nebang pohon"
+        ],
+        "kataKunci": ["ingkel taru", "pohon", "kayu"],
         "jawaban": [
-            "Ingkel Taru berkaitan dengan pohon/kayu. Pada masa ini sebaiknya tidak menebang pohon untuk bahan bangunan atau mulai menanam pohon.",
-            "Ingkel Taru jatuh pada wuku Tolu, Dungulan, Krulut, Menail, Dukut. Pantangannya: menebang pohon untuk bahan bangunan atau mulai menanam pohon."
+            "**Ingkel Taru** berkaitan dengan pohon/kayu (*taru*). Pada masa ini sebaiknya tidak menebang pohon untuk bahan bangunan atau mulai menanam pohon keras.",
+            "Ingkel Taru jatuh pada wuku **Tolu, Dungulan, Krulut, Menail, dan Dukut**. Pantangannya: menebang kayu bangunan atau menanam tanaman berkayu."
         ]
     },
     {
         "id": "ingkel-buku",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu ingkel buku", "pantangan ingkel buku", "wuku apa saja ingkel buku"],
-        "kataKunci": ["ingkel buku"],
+        "pertanyaan": [
+            "apa itu ingkel buku",
+            "pantangan ingkel buku",
+            "wuku apa saja ingkel buku",
+            "ingkel buku itu maksudnya buku pelajaran atau bambu"
+        ],
+        "kataKunci": ["ingkel buku", "bambu", "beruas"],
         "jawaban": [
-            "Ingkel Buku berkaitan dengan tanaman beruas. Pada masa ini sebaiknya tidak menebang atau memotong tanaman beruas seperti bambu dan tebu.",
-            "Ingkel Buku jatuh pada wuku Gumbreg, Kuningan, Merakih, Prangbakat, Watugunung. Pantangannya: menebang atau memotong tanaman beruas seperti bambu dan tebu."
+            "**Ingkel Buku** bukan buku tulis, melainkan **tanaman beruas** (*buku-buku*) seperti bambu dan tebu. Pada masa ini sebaiknya tidak menebang atau memotong tanaman beruas untuk bahan bangunan.",
+            "Ingkel Buku jatuh pada wuku **Gumbreg, Kuningan, Merakih, Prangbakat, dan Watugunung**. Pantangannya: memotong bambu, tebu, atau tanaman beruas."
         ]
     },
     {
         "id": "daftar-wuku",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu wuku", "sebutkan 30 wuku", "urutan wuku bali"],
-        "kataKunci": ["wuku", "pawukon"],
+        "pertanyaan": [
+            "apa itu wuku",
+            "sebutkan 30 wuku",
+            "urutan wuku bali",
+            "ada berapa wuku dalam kalender bali",
+            "wuku dimulai dari apa dan berakhir apa",
+            "wuku tanggal terpilih apa min",
+            "arti pawukon itu apa sih"
+        ],
+        "kataKunci": ["wuku", "pawukon", "30 wuku"],
         "jawaban": [
-            "Wuku adalah siklus 7 harian dalam Pawukon. Ada 30 wuku sehingga satu putaran berlangsung 210 hari. Urutannya: Sinta, Landep, Ukir, Kulantir, Tolu, Gumbreg, Wariga, Warigadean, Julungwangi, Sungsang, Dungulan, Kuningan, Langkir, Medangsia, Pujut, Pahang, Krulut, Merakih, Tambir, Medangkungan, Matal, Uye, Menail, Prangbakat, Bala, Ugu, Wayang, Klawu, Dukut, Watugunung.",
-            "Pawukon dimulai dari wuku Sinta dan berakhir di Watugunung. Pada tanggal terpilih ({{tanggal_terpilih}}), wukunya adalah {{wuku}}."
+            "**Wuku** adalah siklus 7 harian dalam **Pawukon**. Ada **30 wuku** sehingga satu putaran berlangsung **210 hari**: Sinta, Landep, Ukir, Kulantir, Tolu, Gumbreg, Wariga, Warigadean, Julungwangi, Sungsang, Dungulan, Kuningan, Langkir, Medangsia, Pujut, Pahang, Krulut, Merakih, Tambir, Medangkungan, Matal, Uye, Menail, Prangbakat, Bala, Ugu, Wayang, Klawu, Dukut, dan Watugunung.",
+            "Pawukon dimulai dari wuku **Sinta** dan berakhir di **Watugunung**. Pada tanggal terpilih ({{tanggal_terpilih}}), wukunya adalah **{{wuku}}**."
+        ]
+    },
+    {
+        "id": "bhatara-wuku",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "apa itu bhatara di setiap wuku",
+            "kenapa tiap wuku ada nama bhataranya",
+            "bhatara dalam tabel kalender bali maksudnya apa",
+            "fungsi bhatara wuku dalam wariga",
+            "bhatara wuku sinta dan watugunung siapa"
+        ],
+        "kataKunci": ["bhatara", "pelindung wuku", "watugunung", "sinta"],
+        "jawaban": [
+            "Dalam sistem Pawukon, setiap dari 30 Wuku memiliki **Bhatara (dewa pelindung)** yang menaungi watak dan energi hari selama seminggu tersebut—misalnya **Wuku Sinta** dinaungi Bhatara *Yama*, **Dungulan** oleh *Kamajaya*, **Kuningan** oleh *Indra*, dan **Watugunung** oleh *Anantaboga*.",
+            "Nama Bhatara di bawah nama Wuku pada kalender menandakan manifestasi energi suci pelindung wuku tersebut, yang juga digunakan dalam pembacaan watak kelahiran maupun wariga."
         ]
     },
     {
         "id": "info-saptawara-pancawara",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu saptawara", "apa itu pancawara", "urip saptawara dan pancawara", "neptu hari bali"],
+        "pertanyaan": [
+            "apa itu saptawara",
+            "apa itu pancawara",
+            "urip saptawara dan pancawara",
+            "neptu hari bali",
+            "urip redite soma anggara buda wraspati sukra saniscara",
+            "urip umanis paing pon wage kliwon berapa aja",
+            "cara hitung urip hari bali",
+            "neptu tertinggi di bali hari apa"
+        ],
         "kataKunci": ["urip", "neptu", "saptawara", "pancawara"],
         "jawaban": [
-            "Saptawara dan urip-nya: Redite 5, Soma 4, Anggara 3, Buda 7, Wraspati 8, Sukra 6, Saniscara 9.",
-            "Pancawara dan urip-nya: Umanis 5, Paing 9, Pon 7, Wage 4, Kliwon 8. Urip dipakai dalam berbagai perhitungan padewasan."
+            "**Saptawara & uripnya:** Redite (Minggu) 5, Soma (Senin) 4, Anggara (Selasa) 3, Buda (Rabu) 7, Wraspati (Kamis) 8, Sukra (Jumat) 6, Saniscara (Sabtu) 9.\n**Pancawara & uripnya:** Umanis 5, Paing 9, Pon 7, Wage 4, Kliwon 8.",
+            "Total **urip** Saptawara + Pancawara tertinggi adalah **18** (Saniscara Paing: 9 + 9), sedangkan terendah **7** (Anggara Wage: 3 + 4). Urip sering dipakai dalam perhitungan *padewasan* dan *tenung*."
         ]
     },
     {
         "id": "info-sasih",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu sasih", "nama nama sasih bali", "urutan sasih"],
-        "kataKunci": ["sasih", "bulan bali"],
+        "pertanyaan": [
+            "apa itu sasih",
+            "nama nama sasih bali",
+            "urutan sasih",
+            "ada berapa sasih dalam kalender saka bali",
+            "sasih sekarang apa min",
+            "apa itu nampih sasih atau mala sasih",
+            "kenapa ada sasih kesanga dan kedasa"
+        ],
+        "kataKunci": ["sasih", "bulan bali", "nampih sasih", "mala sasih"],
         "jawaban": [
-            "Sasih adalah bulan dalam kalender Saka Bali. Urutannya: Kasa, Karo, Katiga, Kapat, Kalima, Kanem, Kapitu, Kawolu, Kasanga, Kadasa, Jyestha, dan Sadha.",
-            "Tanggal terpilih ({{tanggal_terpilih}}) berada pada Sasih {{sasih}}."
+            "**Sasih** adalah bulan dalam kalender Saka Bali yang berbasis peredaran bulan (lunar). Urutan 12 sasih: **Kasa, Karo, Katiga, Kapat, Kalima, Kanem, Kapitu, Kawolu, Kasanga, Kedasa (Kadasa), Jyestha (Destha), dan Sadha**.",
+            "Untuk menyelaraskan tahun bulan (354 hari) dengan tahun matahari (365 hari), kalender Saka Bali menyisipkan bulan kabisat yang disebut **Nampih Sasih** (bulan ke-13) secara berkala. Tanggal terpilih ({{tanggal_terpilih}}) berada pada **Sasih {{sasih}}**."
+        ]
+    },
+    {
+        "id": "tahun-saka",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "apa itu tahun saka",
+            "kenapa tahun caka beda sama tahun masehi",
+            "selisih tahun saka dan masehi berapa tahun",
+            "sekarang tahun saka berapa",
+            "tahun caka ganti pas hari apa",
+            "caka tahun ini berapa"
+        ],
+        "kataKunci": ["tahun saka", "tahun caka", "saka", "selisih"],
+        "jawaban": [
+            "**Tahun Saka (Çaka)** adalah sistem penanggalan yang digunakan pada kalender Bali dan berganti setiap **Hari Suci Nyepi** (Penanggal Apisan Sasih Kedasa). Tahun Saka berselisih sekitar **78 tahun** di belakang tahun Masehi (misalnya Masehi 2026 bertepatan dengan **Çaka 1948** setelah Nyepi).",
+            "Pada tanggal terpilih ({{tanggal_terpilih}}), kalender berada pada tahun **Çaka {{saka}}**."
         ]
     },
     {
         "id": "penanggal-pangelong",
         "kategori": "Kalender Bali",
-        "pertanyaan": ["apa itu penanggal", "apa itu pangelong", "beda penanggal dan pangelong"],
-        "kataKunci": ["penanggal", "pangelong", "panglong"],
+        "pertanyaan": [
+            "apa itu penanggal",
+            "apa itu pangelong",
+            "beda penanggal dan pangelong",
+            "panglong itu apa sih",
+            "apa itu ngunaratri dalam kalender bali",
+            "kenapa tanggal bali kadang lompat atau dobel"
+        ],
+        "kataKunci": ["penanggal", "pangelong", "panglong", "ngunaratri"],
         "jawaban": [
-            "Penanggal adalah paruh bulan terang, dihitung 1 sampai 15 setelah Tilem menuju Purnama.",
-            "Pangelong (panglong) adalah paruh bulan gelap, dihitung 1 sampai 15 setelah Purnama menuju Tilem."
+            "**Penanggal** adalah paruh bulan terang (Suklapaksa), dihitung 1–15 setelah Tilem menuju Purnama. **Pangelong (Panglong)** adalah paruh bulan gelap (Kresnapaksa), dihitung 1–15 setelah Purnama menuju Tilem.",
+            "Kadang dua angka penanggal/pangelong jatuh pada satu hari Masehi yang disebut **Ngunaratri**—penyesuaian astronomis agar fase bulan tetap sinkron dengan tanggal lunar."
         ]
     },
     {
         "id": "purnama-tilem",
         "kategori": "Rerainan",
-        "pertanyaan": ["apa itu purnama", "apa itu tilem", "makna purnama tilem"],
-        "kataKunci": ["purnama", "tilem"],
+        "pertanyaan": [
+            "apa itu purnama",
+            "apa itu tilem",
+            "makna purnama tilem",
+            "beda purnama dan tilem apa ya",
+            "purnama tilem jatuh berapa hari sekali",
+            "pas purnama sembahyang ke mana",
+            "bolehkah nikah pas tilem",
+            "katanya gak boleh potong rambut pas purnama atau tilem bener gak"
+        ],
+        "kataKunci": ["purnama", "tilem", "bulan penuh", "bulan mati"],
         "jawaban": [
-            "Purnama adalah bulan penuh, saat umat Hindu Bali memuja Sang Hyang Candra dan memohon kesucian serta anugerah.",
-            "Tilem adalah bulan mati, saat umat melakukan persembahyangan untuk penyucian diri dan memuja Sang Hyang Surya."
+            "**Purnama** (Suklapaksa puncak) adalah hari bulan penuh untuk memuja Sang Hyang Candra dan memohon anugerah serta kesucian. **Tilem** (Kresnapaksa puncak) adalah hari bulan mati untuk penyucian diri dan Bhuta Yadnya—keduanya datang tiap ~15 hari bergantian.",
+            "Dalam aturan padewasan, **Purnama** sangat baik untuk Dewa Yadnya/persembahyangan, sedangkan **Tilem** baik untuk penyucian diri dan Bhuta Yadnya namun lazim dihindari untuk pawiwahan atau meresmikan usaha. Keduanya juga lazim menghindari potong rambut (*pangkas*)."
         ]
     },
     {
         "id": "rerainan-pancawara",
         "kategori": "Rerainan",
-        "pertanyaan": ["apa itu anggar kasih", "apa itu buda wage", "apa itu buda cemeng", "apa itu buda kliwon"],
+        "pertanyaan": [
+            "apa itu anggar kasih",
+            "apa itu buda wage",
+            "apa itu buda cemeng",
+            "apa itu buda kliwon",
+            "beda buda wage sama buda kliwon",
+            "anggaran kasih itu hari apa"
+        ],
         "kataKunci": ["anggar kasih", "buda wage", "buda cemeng", "buda kliwon"],
         "jawaban": [
-            "Anggar Kasih jatuh pada Anggara Kliwon, hari untuk introspeksi dan menumbuhkan kasih sayang serta membersihkan diri.",
-            "Buda Wage (Buda Cemeng) identik dengan pemujaan Bhatari Manik Galih, sedangkan Buda Kliwon adalah hari suci saat Rabu bertemu Kliwon."
+            "**Anggar Kasih** jatuh pada Selasa (*Anggara*) Kliwon, hari untuk mawas diri dan menumbuhkan kasih sayang. **Buda Wage (Buda Cemeng)** jatuh pada Rabu Wage untuk memuja Bhatari Manik Galih/Dewi Sri, sedangkan **Buda Kliwon** adalah pertemuan Rabu Kliwon (seperti Galungan dan Pagerwesi).",
+            "Semua pertemuan Pancawara dan Saptawara ini berulang setiap **35 hari sekali** (satu bulan Bali/Otonan kalender)."
         ]
     },
     {
@@ -245,12 +545,15 @@
             "apa itu banyu pinaruh",
             "apa itu soma ribek",
             "apa itu sabuh mas",
-            "apa itu pagerwesi"
+            "apa itu pagerwesi",
+            "rangkaian hari raya saraswati sampai pagerwesi",
+            "kenapa pas saraswati gak boleh baca buku",
+            "banyu pinaruh ngapain aja di pantai"
         ],
-        "kataKunci": ["saraswati", "banyu pinaruh", "soma ribek", "sabuh mas", "pagerwesi"],
+        "kataKunci": ["saraswati", "banyu pinaruh", "soma ribek", "sabuh mas", "pagerwesi", "hari urip", "patetegan"],
         "jawaban": [
-            "Saraswati (Saniscara Umanis Watugunung) memperingati turunnya ilmu pengetahuan. Esoknya Banyu Pinaruh (Redite Paing Sinta) untuk penyucian diri.",
-            "Setelah Saraswati ada Soma Ribek (Soma Pon Sinta), Sabuh Mas (Anggara Wage Sinta), dan Pagerwesi (Buda Kliwon Sinta) untuk memperteguh diri."
+            "**Saraswati** (Saniscara Umanis Watugunung) memuja Dewi Saraswati sebagai lambang ilmu pengetahuan. Esoknya **Banyu Pinaruh** (Redite Paing Sinta) untuk penyucian diri dengan air, dilanjutkan **Soma Ribek** (syukur atas pangan/padi), **Sabuh Mas** (syukur atas harta/harta benda), hingga **Pagerwesi** (Buda Kliwon Sinta) untuk memagari keteguhan iman dan batin.",
+            "Sebelum Saraswati pada wuku Watugunung juga terdapat **Hari Urip** (Rabu), **Hari Patetegan** (Kamis), dan **Hari Pangredanaan** (Jumat) sebagai persiapan lahir batin."
         ]
     },
     {
@@ -261,92 +564,816 @@
             "apa itu sugihan",
             "apa itu penyekeban",
             "apa itu penampahan",
-            "kapan kuningan"
+            "kapan kuningan",
+            "beda sugihan jawa dan sugihan bali",
+            "apa itu penyajan galungan",
+            "manis galungan ngapain aja",
+            "apa itu pemaridan guru ulihan pemacekan agung pegat uwakan"
         ],
-        "kataKunci": ["sugihan", "penyekeban", "penyajaan", "penampahan", "umanis galungan", "kuningan"],
+        "kataKunci": ["sugihan", "penyekeban", "penyajan", "penampahan", "manis galungan", "kuningan", "pegat uwakan"],
         "jawaban": [
-            "Rangkaian Galungan: Sugihan Jawa (Wraspati Wage Sungsang), Sugihan Bali (Sukra Kliwon Sungsang), Penyekeban (Redite Paing Dungulan), Penyajaan (Soma Pon Dungulan), Penampahan (Anggara Wage Dungulan), lalu Galungan.",
-            "Sehari setelah Galungan adalah Umanis Galungan. Sepuluh hari setelah Galungan dirayakan Kuningan (Saniscara Kliwon Kuningan)."
+            "**Rangkaian Galungan:** Sugihan Jawa (Kamis Wage Sungsang), Sugihan Bali (Jumat Kliwon Sungsang), Penyekeban (Minggu Paing Dungulan), Penyajan (Senin Pon Dungulan), Penampahan (Selasa Wage Dungulan), **Galungan** (Rabu Kliwon Dungulan), dan **Manis Galungan** (Kamis Umanis Dungulan).",
+            "Setelah Galungan berlanjut ke Pemaridan Guru, Ulihan, Pemacekan Agung, Penampahan Kuningan, **Kuningan** (10 hari setelah Galungan pada Sabtu Kliwon Kuningan), lalu ditutup **Pegat Uwakan** (Rabu Kliwon Pahang)."
         ]
     },
     {
         "id": "rangkaian-nyepi",
         "kategori": "Hari Raya",
-        "pertanyaan": ["kapan nyepi", "apa itu melasti", "apa itu tawur kesanga", "apa itu ngembak geni"],
-        "kataKunci": ["nyepi", "melasti", "tawur", "pengerupukan", "ngembak geni"],
+        "pertanyaan": [
+            "apa itu melasti",
+            "apa itu tawur kesanga",
+            "apa itu ngembak geni",
+            "rangkaian upacara nyepi dari awal sampai akhir",
+            "kenapa ada ogoh ogoh saat pengrupukan",
+            "beda melasti tawur agung dan ngembak geni"
+        ],
+        "kataKunci": ["melasti", "tawur", "pengerupukan", "pengrupukan", "ngembak geni", "ogoh ogoh"],
         "jawaban": [
-            "Nyepi menyambut Tahun Baru Saka, sehari setelah Tilem Kasanga. Sebelumnya ada Melasti (penyucian) dan Tawur Kesanga yang disertai Pengerupukan.",
-            "Sehari setelah Nyepi disebut Ngembak Geni, saat umat saling berkunjung dan memaafkan."
+            "**Rangkaian Nyepi:** diawali **Melasti** (penyucian pratima dan diri ke sumber air/laut), lalu sehari sebelum Nyepi dilaksanakan **Tawur Agung Kasanga** pada Tilem Kasanga yang malamnya disertai **Pengrupukan** (pawai ogoh-ogoh sebagai simbol penetralan sifat *bhuta kala*).",
+            "Setelah 24 jam menjalani **Catur Brata Penyepian**, keesokan harinya disebut **Ngembak Geni**—hari kembali beraktivitas, saling berkunjung, dan bermaaf-maafan (*Dharma Santi*)."
         ]
     },
     {
         "id": "siwaratri",
         "kategori": "Hari Raya",
-        "pertanyaan": ["apa itu siwaratri", "kapan siwaratri"],
-        "kataKunci": ["siwaratri"],
+        "pertanyaan": [
+            "apa itu siwaratri",
+            "kapan siwaratri",
+            "pantangan atau brata siwaratri apa saja",
+            "kenapa pas siwaratri harus begadang jagra",
+            "siwa ratri jatuh di sasih apa"
+        ],
+        "kataKunci": ["siwaratri", "siwa ratri", "jagra", "upawasa", "mona"],
         "jawaban": [
-            "Siwaratri jatuh sehari sebelum Tilem Kapitu, malam pemujaan Dewa Siwa untuk mawas diri.",
-            "Brata Siwaratri umumnya meliputi mona (tidak berbicara), upawasa (puasa), dan jagra (tidak tidur)."
+            "**Siwa Ratri** jatuh pada **Panglong ping 14 Sasih Kapitu** (sehari sebelum Tilem Sasih Kapitu), malam perenungan suci dan pemujaan Dewa Siwa untuk mawas diri.",
+            "Tiga brata utama Siwa Ratri adalah **Mona** (pengendalian ucapan/tidak berbicara), **Upawasa** (puasa), dan **Jagra** (berjaga/tidak tidur semalaman untuk merenung dan sembahyang)."
         ]
     },
     {
         "id": "uncal-balung",
         "kategori": "Dewasa Ayu",
-        "pertanyaan": ["apa itu uncal balung", "kapan uncal balung", "pantangan uncal balung"],
+        "pertanyaan": [
+            "apa itu uncal balung",
+            "kapan uncal balung",
+            "pantangan uncal balung",
+            "kenapa pas uncal balung gak boleh nikah",
+            "rentang waktu uncal balung dari wuku apa sampai apa"
+        ],
         "kataKunci": ["uncal balung", "nguncal balung"],
         "jawaban": [
-            "Uncal Balung adalah masa yang dihindari untuk pekerjaan penting, termasuk pawiwahan. Salah satu patokan menyebut dari Buda Pon Sungsang sampai Buda Kliwon Pahang.",
-            "Selama Uncal Balung sebaiknya tidak memulai pekerjaan penting. Batas awal dan akhirnya bisa berbeda antar sumber, jadi konfirmasikan kepada sulinggih atau ahli wariga."
+            "**Uncal Balung** adalah rentang masa yang lazim dihindari untuk pekerjaan besar maupun pawiwahan. Salah satu patokan wariga menyebut dari **Buda Pon Sungsang** hingga **Buda Kliwon Pahang** (35 hari).",
+            "Selama Uncal Balung dianjurkan menunda pelaksanaan upacara besar atau hajatan pernikahan. Karena terdapat perbedaan batas di beberapa lontar wariga, konsultasikan juga dengan sulinggih."
         ]
     },
     {
         "id": "rangda-tiga",
         "kategori": "Dewasa Ayu",
-        "pertanyaan": ["apa itu rangda tiga", "wuku rangda tiga", "boleh menikah saat rangda tiga"],
+        "pertanyaan": [
+            "apa itu rangda tiga",
+            "wuku rangda tiga",
+            "boleh menikah saat rangda tiga",
+            "kenapa wuku rangda tiga dihindari buat pawiwahan",
+            "daftar 6 wuku rangda tiga"
+        ],
         "kataKunci": ["rangda tiga"],
         "jawaban": [
-            "Rangda Tiga adalah wuku yang dihindari untuk pawiwahan, umumnya Wariga, Warigadean, Pujut, Pahang, Menail, dan Prangbakat.",
-            "Dalam padewasan, pawiwahan pada wuku Rangda Tiga dipercaya kurang baik bagi keutuhan rumah tangga. Daftar wukunya dapat berbeda antar sumber."
+            "**Rangda Tiga** adalah kelompok wuku yang dihindari untuk upacara pernikahan (*pawiwahan*), umumnya meliputi wuku **Wariga, Warigadean, Pujut, Pahang, Menail, dan Prangbakat**.",
+            "Dalam tradisi padewasan, melangsungkan pawiwahan di masa Rangda Tiga dipercaya kurang harmonis bagi keutuhan rumah tangga, sehingga masyarakat memilih wuku lain."
         ]
     },
     {
         "id": "tanpa-guru",
         "kategori": "Dewasa Ayu",
-        "pertanyaan": ["apa itu wuku tanpa guru", "wuku tanpa guru apa saja"],
-        "kataKunci": ["tanpa guru"],
+        "pertanyaan": [
+            "apa itu wuku tanpa guru",
+            "wuku tanpa guru apa saja",
+            "pantangan wuku tanpa guru",
+            "kenapa gak boleh mulai belajar pas wuku tanpa guru"
+        ],
+        "kataKunci": ["tanpa guru", "wuku tanpa guru"],
         "jawaban": [
-            "Wuku Tanpa Guru adalah wuku yang tidak memiliki unsur Guru, yaitu Gumbreg, Kuningan, Medangkungan, dan Klawu.",
-            "Pada wuku Tanpa Guru sebaiknya tidak mulai belajar atau memulai hal penting."
+            "**Wuku Tanpa Guru** adalah wuku yang tidak memiliki unsur Guru, yaitu **Gumbreg, Kuningan, Medangkungan, dan Klawu**.",
+            "Pada masa Wuku Tanpa Guru sebaiknya tidak memulai proses belajar penting, mengangkat murid/guru, atau meresmikan kegiatan awal."
         ]
     },
     {
         "id": "semut-sedulur",
         "kategori": "Dewasa Ayu",
-        "pertanyaan": ["apa itu semut sedulur", "arti semut sadulur"],
+        "pertanyaan": [
+            "apa itu semut sedulur",
+            "arti semut sadulur",
+            "semut sedulur cocok untuk apa dan pantangannya apa",
+            "urip 13 semut sedulur hari apa saja"
+        ],
         "kataKunci": ["semut sedulur", "semut sadulur"],
         "jawaban": [
-            "Semut Sedulur adalah tiga hari berurutan berurip 13: Sukra Pon, Saniscara Wage, dan Redite Kliwon.",
-            "Semut Sedulur baik untuk gotong royong atau membentuk perkumpulan, tetapi dihindari untuk penguburan atau pembakaran jenazah."
+            "**Semut Sedulur** adalah tiga hari berurutan berurip **13**: **Sukra Pon, Saniscara Wage, dan Redite Kliwon**.",
+            "Hari Semut Sedulur baik untuk kegiatan gotong royong, membangun perkumpulan/organisasi, atau musyawarah—namun dihindari untuk upacara penguburan atau pembakaran jenazah (Pitra Yadnya)."
         ]
     },
     {
         "id": "kala-gotongan",
         "kategori": "Dewasa Ayu",
-        "pertanyaan": ["apa itu kala gotongan", "arti kala gotongan"],
-        "kataKunci": ["kala gotongan"],
+        "pertanyaan": [
+            "apa itu kala gotongan",
+            "arti kala gotongan",
+            "kenapa kala gotongan urip 14 dilarang untuk ngaben",
+            "kala gotongan boleh buat buka usaha gak"
+        ],
+        "kataKunci": ["kala gotongan", "urip 14"],
         "jawaban": [
-            "Kala Gotongan adalah tiga hari berurutan berurip 14: Sukra Kliwon, Saniscara Umanis, dan Redite Paing.",
-            "Kala Gotongan dianggap baik untuk memulai usaha, tetapi dihindari untuk penguburan atau pembakaran jenazah."
+            "**Kala Gotongan** adalah hari berurip total **14** (secara berurutan Sukra Kliwon, Saniscara Umanis, dan Redite Paing).",
+            "Kala Gotongan baik untuk **memulai usaha** atau kerja sama, tetapi lazim **dihindari untuk upacara penguburan/atiwa-tiwa (Pitra Yadnya)**."
         ]
     },
     {
         "id": "dewasa-pawiwahan",
         "kategori": "Dewasa Ayu",
-        "pertanyaan": ["hari baik menikah", "dewasa ayu nganten", "sasih baik untuk pawiwahan"],
-        "kataKunci": ["pawiwahan", "nganten", "menikah"],
+        "pertanyaan": [
+            "hari baik menikah",
+            "dewasa ayu nganten",
+            "sasih baik untuk pawiwahan",
+            "sasih apa yang bagus buat nikah di bali",
+            "syarat dewasa ayu pernikahan apa saja",
+            "kalo mau ngelamar pacar atau minta restu camer cari dewasa apa",
+            "pantangan buat orang mau nikah di kalender bali"
+        ],
+        "kataKunci": ["pawiwahan", "nganten", "menikah", "nikah", "sasih baik"],
         "jawaban": [
-            "Pertimbangan dewasa pawiwahan meliputi wuku, sasih, penanggal/pangelong, dan wewaran. Sasih yang umum dianggap baik: Katiga, Kapat, Kalima, Kapitu, dan Kadasa.",
-            "Umumnya dihindari: Pangelong, Ingkel Wong, Rangda Tiga, wuku Tanpa Guru, dan Uncal Balung. Keputusan akhir sebaiknya dikonsultasikan dengan sulinggih sesuai desa, kala, patra."
+            "Pertimbangan dewasa **pawiwahan (pernikahan)** meliputi sasih, fase bulan, wuku, dan wewaran. Sasih yang umum dianggap baik: **Katiga, Kapat, Kalima, Kapitu, dan Kedasa** pada paruh terang (**Penanggal**).",
+            "Untuk pernikahan umumnya dihindari: **Pangelong/Tilem**, **Ingkel Wong**, **Rangda Tiga**, **Wuku Tanpa Guru**, dan **Uncal Balung**. Anda juga dapat mengecek skor per tanggal lewat kalender ini lalu mengonsultasikannya kepada sulinggih."
+        ]
+    },
+    {
+        "id": "unsur-wariga-eka-jala-rsi",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "apa itu eka jala rsi",
+            "apa itu panca suda",
+            "apa itu rakam dalam kalender bali",
+            "apa itu pararasan",
+            "jelaskan eka jala rsi panca suda dan rakam",
+            "wisesa segara tunggak semi lebu katiup angin artinya apa",
+            "nuju pati atau kala tinantang itu apa"
+        ],
+        "kataKunci": ["eka jala rsi", "panca suda", "rakam", "pararasan", "wisesa segara", "lebu katiup angin"],
+        "jawaban": [
+            "**Eka Jala Rsi**, **Panca Suda**, **Rakam**, dan **Pararasan** adalah parameter wariga harian hasil kombinasi Saptawara, Pancawara, dan unsur kalender lain:\n• **Eka Jala Rsi** menilai arah rezeki & keselamatan (mis. *Patining Amerta*, *Rahayu*).\n• **Panca Suda** menggambarkan watak rezeki & kehormatan (baik: *Wisesa Segara*, *Tunggak Semi*; waspada: *Lebu Katiup Angin*).\n• **Rakam** menilai keteduhan/risiko (baik: *Mantri Sinaroja*; waspada: *Nuju Pati*, *Kala Tinantang*).",
+            "Di aplikasi ini, ketiganya otomatis dihitung untuk menilai apakah suatu hari tergolong **Dewasa Ayu** atau memiliki catatan pantangan (*Ala*)."
+        ]
+    },
+    {
+        "id": "panca-yadnya",
+        "kategori": "Tradisi Bali",
+        "pertanyaan": [
+            "apa itu panca yadnya",
+            "sebutkan 5 yadnya di bali",
+            "beda dewa yadnya pitra yadnya dan manusa yadnya",
+            "apa itu bhuta yadnya dan rsi yadnya",
+            "upacara ngaben termasuk yadnya apa",
+            "potong gigi atau metatah termasuk yadnya apa"
+        ],
+        "kataKunci": ["panca yadnya", "dewa yadnya", "pitra yadnya", "manusa yadnya", "bhuta yadnya", "rsi yadnya"],
+        "jawaban": [
+            "**Panca Yadnya** adalah lima persembahan suci umat Hindu:\n1. **Dewa Yadnya**: persembahan kepada Ida Sang Hyang Widhi (piodalan, Purnama, Galungan).\n2. **Rsi Yadnya**: penghormatan kepada guru/sulinggih (mediksa).\n3. **Pitra Yadnya**: penghormatan leluhur (ngaben, atiwa-tiwa).\n4. **Manusa Yadnya**: penyucian manusia sejak dalam kandungan hingga dewasa (otonan, metatah/potong gigi, pawiwahan).\n5. **Bhuta Yadnya**: harmonisasi alam & bhuta kala (mecaru, Tawur Agung).",
+            "Setiap jenis Yadnya memiliki kriteria dewasa ayu yang berbeda—misalnya Dewa Yadnya selaras saat **Purnama**, sedangkan Bhuta Yadnya selaras saat **Tilem**."
+        ]
+    },
+    {
+        "id": "humor-cuan-gajian",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "hari baik buat cari cuan",
+            "kapan tanggal bagus buat gajian atau investasi",
+            "ada dewasa ayu buat trading atau crypto gak",
+            "tanggal hoki buat jualan biar laris manis",
+            "hari bagus buat negosiasi gaji sama bos",
+            "spill tanggal biar dompet tebel min"
+        ],
+        "kataKunci": ["cuan", "gajian", "investasi", "trading", "laris manis", "dompet"],
+        "jawaban": [
+            "Dalam Kalender Bali, kegiatan niaga, pembukaan usaha, dan rezeki biasanya diselaraskan dengan **Sedana Yoga**, **Ayu Nulus**, **Kala Gotongan** (untuk memulai usaha), serta **Panca Suda** seperti *Wisesa Segara* atau *Tunggak Semi*—tentu tetap diimbangi perhitungan bisnis yang matang!",
+            "Kalau ingin cek tanggal terbaik bulan ini untuk usaha atau perdagangan, coba tanyakan langsung: *\"rekomendasi hari baik buka usaha bulan ini\"*."
+        ]
+    },
+    {
+        "id": "humor-cinta-camer",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "hari baik buat nembak gebetan",
+            "kapan dewasa ayu menyatakan cinta ke crush",
+            "hari bagus buat ketemu calon mertua",
+            "tanggal baik buat ngajak balikan mantan",
+            "ada dewasa ayu biar gak ditolak gebetan gak",
+            "hari ini cocok buat pdkt gak min"
+        ],
+        "kataKunci": ["gebetan", "crush", "calon mertua", "mantan", "pdkt", "nembak"],
+        "jawaban": [
+            "Haha, di lontar wariga memang tidak ada bab khusus *\"nembak gebetan\"*, tapi untuk niat baik menjalin hubungan, lamaran, atau bertemu keluarga pasangan, Anda bisa mencari hari dengan unsur **Amerta Buana**, **Ayu Nulus**, atau **Tumpek Krulut** (hari kasih sayang)—dan menghindari **Rakam Nuju Pati** atau **Wuku Rangda Tiga**.",
+            "Untuk urusan hati dan restu calon mertua, intinya pilih hari **Penanggal** (bulan menuju purnama) yang tenang, siapkan niat tulus, dan cek kecocokan tanggalnya dengan menanyakan *\"cek hari baik lamaran tanggal ...\"*!"
+        ]
+    },
+    {
+        "id": "humor-absurd-push-rank",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "dewasa ayu buat push rank",
+            "hari baik buat main game biar gak lose streak",
+            "tanggal bagus buat gacha biar wangi",
+            "apakah hari ini cocok untuk rebahan",
+            "dewasa ayu buat tidur siang ada gak",
+            "hari paling tepat buat ngerjain skripsi yang ketunda"
+        ],
+        "kataKunci": ["push rank", "lose streak", "gacha", "rebahan", "tidur siang", "skripsi"],
+        "jawaban": [
+            "Walaupun kalender Bali tidak mengatur *push rank* atau *gacha* secara harfiah, semangat wariga tetap relevan: untuk fokus belajar, menulis skripsi, atau pekerjaan penuh konsentrasi, hindari **Wuku Tanpa Guru** saat memulai hal baru dan manfaatkan hari berunsur **Ayu Nulus** atau **Panca Suda Sumur Sinaba** (lambang keluasan ilmu).",
+            "Kalau soal *rebahan*, pastikan saja bukan karena menunda kewajiban—kalau ingin istirahat total sambil refleksi diri, filosofi **Nyepi** lah juaranya!"
+        ]
+    },
+    {
+        "id": "pantangan-potong-rambut",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "kapan hari baik potong rambut",
+            "pantangan cukur rambut di kalender bali",
+            "kenapa pas purnama tilem gak boleh potong rambut",
+            "bolehkah potong rambut saat ingkel wong",
+            "hari bagus buat ke barbershop menurut bali"
+        ],
+        "kataKunci": ["potong rambut", "cukur", "barbershop"],
+        "jawaban": [
+            "Dalam wariga Bali, **potong rambut (pangkas)** lazim menghindari **Purnama**, **Tilem**, dan **Ingkel Wong** (karena Ingkel Wong berkaitan dengan pantangan terhadap manusia).",
+            "Anda bisa langsung mengecek rekomendasi tanggal potong rambut bulan ini dengan mengetik: *\"dewasa ayu potong rambut bulan ini\"*."
+        ]
+    },
+    {
+        "id": "pantangan-bangun-pindah-rumah",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "syarat hari baik membangun rumah di bali",
+            "dewasa ayu pindah rumah atau kos",
+            "apa saja pantangan bangun rumah menurut kalender bali",
+            "bolehkah nebang kayu atau bambu saat ingkel taru dan buku",
+            "kapan waktu bagus renovasi rumah"
+        ],
+        "kataKunci": ["bangun rumah", "pindah rumah", "renovasi", "kos", "bahan bangunan"],
+        "jawaban": [
+            "Untuk **membangun, merenovasi, atau pindah rumah**, hari yang mendukung antara lain **Ayu Badra** dan **Amerta Buana** (pada paruh **Penanggal**). Sebaliknya, waspadai **Ingkel Taru** (pantangan kayu), **Ingkel Buku** (pantangan bambu), dan Panca Suda kurang baik seperti *Lebu Katiup Angin*.",
+            "Ketik *\"rekomendasi pindah rumah bulan ini\"* atau klik tanggal di kalender lalu tanyakan kecocokannya untuk melihat evaluasi wariganya."
+        ]
+    },
+    {
+        "id": "kebudayaan-melukat-odalan",
+        "kategori": "Tradisi Bali",
+        "pertanyaan": [
+            "apa itu melukat",
+            "kapan waktu terbaik untuk melukat",
+            "apa itu piodalan atau odalan",
+            "perbedaan piodalan sasih dan pawukon",
+            "kenapa tiap pura punya hari odalan beda beda"
+        ],
+        "kataKunci": ["melukat", "piodalan", "odalan"],
+        "jawaban": [
+            "**Melukat** adalah ritual penyucian diri lahir batin menggunakan air suci (*tirta* / mata air). Umumnya dilakukan saat hari suci seperti **Purnama**, **Tilem**, **Banyu Pinaruh**, **Kajeng Kliwon**, atau hari baik penyucian lainnya.",
+            "**Piodalan (Odalan)** adalah hari peringatan suci berdirinya pura yang dirayakan tiap **210 hari** (berbasis Pawukon, mis. Buda Kliwon, Anggar Kasih, Tumpek) atau tiap **1 tahun Saka** (berbasis Sasih, mis. Purnama Kapat atau Kedasa)."
+        ]
+    },
+    {
+        "id": "jebakan-kalender-cina-jawa",
+        "kategori": "Klarifikasi & Mitos",
+        "pertanyaan": [
+            "apakah kalender bali sama dengan kalender jawa",
+            "bedanya weton jawa sama otonan bali apa",
+            "kalender bali ikut kalender imlek ya",
+            "kenapa ada kliwon wage pon paing di bali dan jawa",
+            "apakah shio ada di kalender bali"
+        ],
+        "kataKunci": ["kalender jawa", "weton jawa", "imlek", "shio"],
+        "jawaban": [
+            "Kalender Bali dan Kalender Jawa memiliki akar sejarah yang dekat sehingga sama-sama mengenal **Pancawara** (Legi/Umanis, Pahing/Paing, Pon, Wage, Kliwon) dan siklus **Wuku**. Bedanya, kalender Jawa modern memakai sistem tahun Hijriah/Islam (Sultan Agung), sedangkan kalender Bali memadukan **Pawukon (210 hari)** dan **Kalender Saka Hindu (lunar-solar dengan Nampih Sasih)**.",
+            "Kalender Bali tidak memakai siklus Shio (kalender Tionghoa/Imlek). Dalam tradisi Bali terdapat unsur **Jejepan** (simbol hewan/makhluk per hari seperti Mina, Sato, Taru) dan **Ingkel**, yang perhitungannya berbeda dari Shio."
+        ]
+    },
+    {
+        "id": "jebakan-rentang-tahun",
+        "kategori": "Umum",
+        "pertanyaan": [
+            "kalender ini tersedia dari tahun berapa sampai berapa",
+            "bisa cek galungan tahun 1990 atau 2010 gak",
+            "kenapa tahun 2020 gak bisa dipilih di kalender",
+            "batas tahun kalender bali di aplikasi ini sampai tahun berapa"
+        ],
+        "kataKunci": ["rentang tahun", "batas tahun", "tahun berapa", "tersedia"],
+        "jawaban": [
+            "Kalender Bali pada aplikasi ini mendukung pencarian tanggal dan perhitungan wariga dari tahun **2026 hingga 3000**.",
+            "Untuk tahun sebelum 2026 (seperti tahun kelahiran lama untuk menghitung otonan historis), belum tersedia di tampilan kalender saat ini—tetapi Anda tetap bisa mengecek perayaan otonan berulang tiap 210 hari mulai 2026 ke depan."
+        ]
+    },
+    {
+        "id": "jebakan-semua-hari-raya-libur",
+        "kategori": "Hari Penting",
+        "pertanyaan": [
+            "apakah galungan dan kuningan itu libur nasional",
+            "semua hari raya bali otomatis tanggal merah ya",
+            "apa itu hari fakultatif di bali",
+            "bedanya hari libur nasional dan hari fakultatif bali",
+            "kenapa saraswati dan pagerwesi bukan libur nasional"
+        ],
+        "kataKunci": ["libur nasional", "fakultatif", "tanggal merah", "dispendasi"],
+        "jawaban": [
+            "Di Indonesia, hari raya Hindu Bali yang berstatus **Libur Nasional** adalah **Hari Suci Nyepi**. Sementara hari raya besar seperti **Galungan, Kuningan, Saraswati, Pagerwesi, Siwa Ratri, Penampahan, dan Umanis Galungan** berstatus **Hari Libur Fakultatif (Dispensasi) Daerah Bali**—khususnya bagi umat Hindu dan instansi/sekolah di Bali.",
+            "Anda dapat melihat pembagian **Hari Libur**, **Hari Fakultatif**, dan **Hari Peringatan** di panel *Hari-Hari Penting* atau menanyakan *\"hari libur & penting bulan ini\"*."
+        ]
+    },
+    {
+        "id": "konteks-hari-ini-terpilih",
+        "kategori": "Kontekstual",
+        "pertanyaan": [
+            "kasih rangkuman singkat tanggal yang lagi dipilih dong",
+            "ceritakan info tanggal terpilih ini",
+            "status kalender bali di tanggal terpilih",
+            "wuku sasih dan saka tanggal terpilih sekarang",
+            "lagi di bulan dan tahun berapa sekarang di kalender",
+            "info singkat tanggal yang diklik ini min"
+        ],
+        "kataKunci": ["rangkuman", "tanggal terpilih", "status kalender"],
+        "jawaban": [
+            "Pada tanggal terpilih **{{tanggal_terpilih}}** (bulan {{bulan}} {{tahun}}), kalender berada pada **Wuku {{wuku}}**, **Sasih {{sasih}}**, tahun **Çaka {{saka}}**.",
+            "Untuk rincian Dewasa Ayu, Wewaran lengkap, serta Rerainan pada {{tanggal_terpilih}}, Anda bisa klik tanggal tersebut agar muncul sebagai *Konteks Tanggal* lalu tanya *\"bagaimana dewasa ayunya?\"*."
+        ]
+    },
+    {
+        "id": "tumpek-landep-detail",
+        "kategori": "Rerainan",
+        "pertanyaan": [
+            "apa itu tumpek landep",
+            "kenapa pas tumpek landep motor dan mobil diupacarai",
+            "bolehkah upacara laptop atau hp saat tumpek landep",
+            "makna tumpek landep sebenarnya apa sih",
+            "tumpek landep jatuh di wuku apa",
+            "banten pas tumpek landep untuk kendaraan dan perkakas"
+        ],
+        "kataKunci": ["tumpek landep", "motor", "kendaraan", "laptop", "senjata"],
+        "jawaban": [
+            "**Tumpek Landep** jatuh pada **Saniscara Kliwon Wuku Landep**. Kata *landep* berarti tajam—secara filosofis memohon ketajaman pikiran dan budi kepada Ida Sang Hyang Widhi (Sang Hyang Pasupati), sekaligus mensyukuri alat kerja logam/besi, termasuk kendaraan bermotor maupun perangkat elektronik modern yang membantu pekerjaan manusia.",
+            "Mengupacarai motor, mobil, atau laptop saat Tumpek Landep merupakan adaptasi syukur modern atas sarana kerja, dengan inti tetap mengasah ketajaman akal sehat agar alat tersebut dipakai secara bijaksana."
+        ]
+    },
+    {
+        "id": "tumpek-uduh-detail",
+        "kategori": "Rerainan",
+        "pertanyaan": [
+            "apa itu tumpek uduh",
+            "kenapa tumpek uduh disebut juga tumpek wariga atau tumpek bubuh",
+            "hari raya untuk tumbuhan dan pohon di bali",
+            "makna tumpek pengatag atau tumpek wariga",
+            "kenapa pas tumpek uduh bikin bubuh sumsum untuk pohon"
+        ],
+        "kataKunci": ["tumpek uduh", "tumpek wariga", "tumpek bubuh", "tumpek pengatag", "tumbuhan", "pohon"],
+        "jawaban": [
+            "**Tumpek Uduh** (disebut juga **Tumpek Wariga**, **Tumpek Bubuh**, atau **Tumpek Pengatag**) jatuh pada **Saniscara Kliwon Wuku Wariga**—tepat 25 hari sebelum Galungan.",
+            "Hari ini merupakan wujud syukur dan doa kepada Dewa Sangkara agar tumbuh-tumbuhan tumbuh subur dan berbuah lebat untuk menyambut Galungan, mencerminkan nilai *Palemahan* dalam Tri Hita Karana."
+        ]
+    },
+    {
+        "id": "tumpek-krulut-detail",
+        "kategori": "Rerainan",
+        "pertanyaan": [
+            "apa itu tumpek krulut",
+            "valentine versi bali itu hari apa",
+            "hari kasih sayang di bali namanya apa",
+            "kenapa tumpek krulut disebut hari kasih sayang bali",
+            "makna tumpek krulut dan gamelan gong"
+        ],
+        "kataKunci": ["tumpek krulut", "valentine", "kasih sayang", "gamelan"],
+        "jawaban": [
+            "**Tumpek Krulut** jatuh pada **Saniscara Kliwon Wuku Krulut**. Secara tradisi, hari ini merupakan hari penyucian kesenian dan alat musik/gamelan (*tetabuhan*), dan kini sering dimaknai sebagai **hari kasih sayang (*tresna asih*)** dalam budaya Bali.",
+            "Makna kasih sayang di Tumpek Krulut selaras dengan keharmonisan rasa, seni budaya, dan cinta kasih antar sesama."
+        ]
+    },
+    {
+        "id": "tumpek-kandang-detail",
+        "kategori": "Rerainan",
+        "pertanyaan": [
+            "apa itu tumpek kandang",
+            "hari raya untuk hewan peliharaan di bali",
+            "kucing dan anjing boleh diupacarai pas tumpek kandang",
+            "tumpek kandang jatuh pada wuku apa",
+            "makna tumpek uyeh atau tumpek kandang"
+        ],
+        "kataKunci": ["tumpek kandang", "hewan", "kucing", "anjing", "ternak"],
+        "jawaban": [
+            "**Tumpek Kandang** jatuh pada **Saniscara Kliwon Wuku Uye**. Hari ini merupakan wujud kasih sayang dan penghormatan kepada satwa, hewan ternak, maupun hewan peliharaan (seperti sapi, babi, unggas, anjing, atau kucing) agar sehat dan hidup selaras dengan manusia.",
+            "Dalam tradisi Bali, Tumpek Kandang memuja Sang Hyang Rare Angon sebagai pelindung satwa."
+        ]
+    },
+    {
+        "id": "tumpek-wayang-sapuh-leger",
+        "kategori": "Rerainan",
+        "pertanyaan": [
+            "apa itu tumpek wayang",
+            "apa itu upacara sapuh leger untuk kelahiran wuku wayang",
+            "orang yang lahir di wuku wayang kenapa harus melukat sapuh leger",
+            "mitos kelahiran wuku wayang dan batara kala",
+            "makna tumpek wayang bagi seniman"
+        ],
+        "kataKunci": ["tumpek wayang", "sapuh leger", "wuku wayang", "batara kala"],
+        "jawaban": [
+            "**Tumpek Wayang** jatuh pada **Saniscara Kliwon Wuku Wayang**, hari penghormatan terhadap seni pewayangan dan budaya (*Sang Hyang Iswara*). Dalam tradisi Bali, mereka yang lahir pada Wuku Wayang lazim menjalani upacara **Sapuh Leger** dengan pementasan wayang sebagai bentuk penyucian (*ruwatan*) lahir batin agar terhindar dari rintangan (*mala*).",
+            "Sapuh Leger bukanlah kutukan, melainkan tradisi pembersihan diri dan doa keselamatan yang diwariskan turun-temurun di Bali."
+        ]
+    },
+    {
+        "id": "hari-bhatara-sri-dan-ukir",
+        "kategori": "Rerainan",
+        "pertanyaan": [
+            "apa itu hari bhatara sri",
+            "apa itu redite umanis ukir",
+            "kapan hari bhatara sri dirayakan",
+            "makna pemujaan dewi sri di kalender bali",
+            "kenapa ada hari urip patetegan dan pangredanaan"
+        ],
+        "kataKunci": ["bhatara sri", "redite umanis ukir", "hari urip", "patetegan", "pangredanaan"],
+        "jawaban": [
+            "**Hari Bhatara Sri** jatuh pada Sukra Umanis wuku Ukir dan Klawu sebagai ungkapan syukur atas kesuburan pangan dan kemakmuran. **Redite Umanis Ukir** adalah hari pemujaan Bhatara Hyang Guru di kemulan.",
+            "Adapun **Hari Urip** (Rabu), **Patetegan** (Kamis), dan **Pangredanaan** (Jumat) pada wuku Watugunung merupakan tiga hari berurutan persiapan batin menjelang **Hari Raya Saraswati**."
+        ]
+    },
+    {
+        "id": "saptawara-nama-hari-bali",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "nama nama hari dalam bahasa bali",
+            "apa arti redite soma anggara buda wraspati sukra saniscara",
+            "senin selasa rabu kamis jumat sabtu minggu bahasa balinya apa",
+            "daftar saptawara dan artinya",
+            "kenapa minggu disebut redite"
+        ],
+        "kataKunci": ["redite", "soma", "anggara", "buda", "wraspati", "sukra", "saniscara", "bahasa bali hari"],
+        "jawaban": [
+            "Nama 7 hari (**Saptawara**) dalam Kalender Bali:\n• **Redite** = Minggu (unsur Matahari/Surya)\n• **Soma** = Senin (Bulan/Candra)\n• **Anggara** = Selasa (Mars)\n• **Buda** = Rabu (Merkurius)\n• **Wraspati** = Kamis (Jupiter)\n• **Sukra** = Jumat (Venus)\n• **Saniscara** = Sabtu (Saturnus).",
+            "Penamaan Saptawara berakar dari tradisi astronomi Sanskerta yang selaras dengan benda-benda langit."
+        ]
+    },
+    {
+        "id": "wariga-jejepan-lintang-watek",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "apa itu jejepan dalam kalender bali",
+            "apa itu lintang dan watek alit watek madya",
+            "apa itu pratithi samut pada",
+            "kenapa banyak istilah wariga di kalender bali",
+            "fungsi lintang dan watek untuk apa"
+        ],
+        "kataKunci": ["jejepan", "lintang", "watek", "pratithi samut pada"],
+        "jawaban": [
+            "Unsur tambahan wariga melengkapi pembacaan watak hari dan otonan:\n• **Jejepan**: perlambang karakter alami (seperti *Mina*, *Sato*, *Taru*, *Suksma*).\n• **Lintang**: rasi bintang harian hasil pertemuan Saptawara & Pancawara (35 siklus).\n• **Watek Alit & Madya**: menggambarkan watak rezeki, budi, serta pergaulan.\n• **Pratithi Samut Pada**: siklus 12 sebab-akibat kehidupan berdasarkan posisi tanggal Sasih.",
+            "Semua unsur tersebut dihitung otomatis dari tanggal yang dipilih di aplikasi ini."
+        ]
+    },
+    {
+        "id": "istilah-dewasa-rules",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "apa itu sedana yoga dan ayu nulus",
+            "apa arti amerta buana dan ayu badra",
+            "kenapa suatu tanggal bisa dapat skor dewasa ayu tinggi",
+            "apa maksud verdict sangat baik baik cukup dan kurang dianjurkan",
+            "cara membaca skor padewasan di aplikasi ini"
+        ],
+        "kataKunci": ["sedana yoga", "ayu nulus", "amerta buana", "ayu badra", "skor"],
+        "jawaban": [
+            "Beberapa aturan **Dewasa Ayu** utama yang dipakai evaluator di aplikasi ini:\n• **Ayu Nulus** (Wraspati/Sukra Umanis saat Penanggal): baik untuk berbagai urusan lancar & lamaran kerja.\n• **Sedana Yoga**: selaras untuk perdagangan, buka usaha, dan rezeki.\n• **Amerta Buana**: baik untuk Dewa Yadnya, pembangunan, dan niat baik keluarga.\n• **Ayu Badra**: cocok untuk bangun rumah, bercocok tanam, dan merintis usaha.",
+            "Setiap hari dinilai berdasarkan bobot unsur *Ayu* (positif) dikurangi unsur *Ala* (pantangan) serta kecocokannya dengan aktivitas yang Anda tanyakan."
+        ]
+    },
+    {
+        "id": "cara-baca-tampilan-kalender",
+        "kategori": "Umum",
+        "pertanyaan": [
+            "cara baca titik warna dan lingkaran di kalender ini",
+            "arti titik kuning hijau merah biru di tanggal kalender",
+            "fungsi tab jadwal di samping chat untuk apa",
+            "cara pakai reply konteks tanggal di chat gimana",
+            "kenapa saat klik tanggal muncul konteks tanggal di atas ketikan",
+            "cara upload dataset csv atau json sendiri ke chatbot"
+        ],
+        "kataKunci": ["cara baca", "legend", "titik", "tab jadwal", "konteks tanggal", "upload dataset"],
+        "jawaban": [
+            "Panduan cepat tampilan kalender:\n• **Titik Kuning/Emas (#E2B764):** Purnama | **Indigo (#7C8CE0):** Tilem\n• **Amber (#E09F3E):** Hari Raya Bali | **Coral (#E06C75):** Hari Penting/Libur | **Hijau (#4E9F76):** Dewasa Ayu\n• **Klik tanggal** akan menampilkan *Konteks Tanggal* di atas kotak chat (gaya reply WhatsApp) sehingga Anda bisa langsung tanya *\"cocok buat nikah?\"* tanpa mengetik ulang tanggalnya.\n• **Tab Jadwal** di kanan atas sidebar menyimpan catatan & jam pribadi per tanggal di browser Anda.",
+            "Anda juga dapat membuka menu **Pengaturan Basis Pengetahuan** di bagian bawah halaman untuk mengunduh contoh JSON, menyunting entri, atau mengunggah file `.json`/`.csv` tanya-jawab kustom."
+        ]
+    },
+    {
+        "id": "humor-jodoh-zodiak",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "ramal jodohku dong min",
+            "zodiakku leo kalo di kalender bali jadinya apa",
+            "wuku ku cocok sama wuku pasangan gak ya",
+            "bisa cek kecocokan pasangan dari tanggal lahir di sini",
+            "menurut kalender bali kapan aku ketemu jodoh",
+            "hari ini hoki buat cari jodoh gak"
+        ],
+        "kataKunci": ["ramal", "jodoh", "zodiak", "pasangan", "kecocokan"],
+        "jawaban": [
+            "Kalender Bali tidak menggunakan 12 zodiak Barat, melainkan **Wewaran, Wuku, dan Urip** (dan perjodohan tradisional di Bali biasanya dihitung lewat *tenung/patemon urip* pasangan oleh ahli wariga).",
+            "Meski begitu, kalau Anda sudah punya calon dan mau mencari hari baik untuk **lamaran atau pawiwahan**, saya bisa bantu carikan tanggal **Dewasa Ayu** terbaiknya! Cukup ketik *\"hari baik pernikahan bulan ini\"*."
+        ]
+    },
+    {
+        "id": "humor-utang-rezeki",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "kapan hari baik buat nagih utang ke teman",
+            "tanggal bagus biar dapat rezeki nomplok atau bonus",
+            "hari baik buat bayar cicilan atau utang",
+            "ada pantangan nagih utang di kalender bali gak",
+            "kapan hari hoki biar dagangan laku keras"
+        ],
+        "kataKunci": ["nagih utang", "utang", "rezeki nomplok", "bonus", "dagangan"],
+        "jawaban": [
+            "Untuk urusan niaga, penagihan yang diharapkan lancar, dan kelancaran rezeki, secara umum orang memilih hari berunsur **Ayu Nulus**, **Sedana Yoga**, atau **Panca Suda** (*Wisesa Segara*, *Tunggak Semi*) dan menghindari hari berunsur *Lebu Katiup Angin* atau *Rakam Nuju Pati*.",
+            "Coba tanyakan *\"rekomendasi perdagangan bulan ini\"* atau *\"hari baik buka usaha bulan ini\"* untuk melihat daftar tanggal terbaiknya!"
+        ]
+    },
+    {
+        "id": "humor-diet-skincare-olahraga",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "hari baik buat mulai diet atau ngegym",
+            "kapan waktu bagus mulai olahraga rutin",
+            "dewasa ayu potong poni atau ganti gaya rambut",
+            "apakah besok bagus buat mulai hidup sehat",
+            "tanggal bagus buat beres beres kamar atau decluttering"
+        ],
+        "kataKunci": ["diet", "ngegym", "olahraga", "poni", "gaya rambut", "hidup sehat"],
+        "jawaban": [
+            "Untuk memulai kebiasaan baru yang baik (seperti olahraga atau pola hidup sehat), prinsipnya paling baik di paruh terang (**Penanggal**) saat energi hari mendukung (**Ayu Nulus**)—khusus potong rambut/poni tetap hindari **Purnama, Tilem, dan Ingkel Wong**.",
+            "Kalau untuk mulai diet atau olahraga, hari ini selalu hari yang tepat selama niatnya konsisten!"
+        ]
+    },
+    {
+        "id": "jebakan-hujan-hari-raya",
+        "kategori": "Klarifikasi & Mitos",
+        "pertanyaan": [
+            "kenapa pas galungan atau saraswati sering hujan ya",
+            "mitos hujan turun saat piodalan atau hari raya bali",
+            "apakah kalender bali bisa meramal cuaca atau hujan",
+            "katanya kalau hujan pas nikah berarti berkah atau pantangan"
+        ],
+        "kataKunci": ["hujan", "cuaca", "ramal cuaca"],
+        "jawaban": [
+            "Kalender Bali adalah sistem penanggalan spiritual dan wariga, **bukan prakiraan cuaca meteorologis**. Hujan saat Galungan atau Saraswati lebih sering kebetulan bertepatan dengan musim peralihan/hujan—namun secara budaya sering dimaknai sebagai tanda kesejukan dan anugerah (*tirta amerta*).",
+            "Untuk prakiraan cuaca harian, tetap rujuk informasi resmi dari BMKG ya!"
+        ]
+    },
+    {
+        "id": "jebakan-urip-tinggi-kaya",
+        "kategori": "Klarifikasi & Mitos",
+        "pertanyaan": [
+            "kalau lahir dengan urip tinggi pasti kaya raya ya",
+            "beneran urip 18 paling bagus dan urip 7 paling jelek",
+            "apakah urip kecil berarti nasibnya buruk",
+            "mitos angka urip kelahiran di bali"
+        ],
+        "kataKunci": ["urip tinggi", "urip 18", "urip kecil", "nasib buruk"],
+        "jawaban": [
+            "Tidak! Angka **Urip** (dari 7 hingga 18) hanyalah nilai bobot matematis dalam sistem perhitungan *wariga* dan *tenung*, **bukan ukuran nasib baik atau buruk**. Urip besar tidak otomatis membuat seseorang kaya, dan urip kecil bukan berarti sial—semuanya kembali pada *karma*, karakter, dan usaha.",
+            "Bahkan hari dengan urip kecil seperti Anggara Wage (7) tetap memiliki makna unik tersendiri dalam siklus Pancawara dan Saptawara."
+        ]
+    },
+    {
+        "id": "gaul-typo-campuran",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "min bsk aman g buat mulai usaha kecil2an",
+            "kpn sih galungn sm kuningn terdekat nih",
+            "gmn cara tau hari ini bgs atau gk menurut wariga",
+            "info tgl merah sm hari fakultatif di bali dong",
+            "spill dong beda ny purnma sm tilm",
+            "mau pindahan kos bln dpn enaknya cari tgl brp",
+            "dws ayu bwt nkh bulan ini apa aja min"
+        ],
+        "kataKunci": ["usaha kecil", "pindahan kos", "beda purnama"],
+        "jawaban": [
+            "Saya paham! Anda bisa langsung bertanya dengan kalimat santai—misalnya:\n• *\"kpn galungan terdekat?\"*\n• *\"besok cocok buat buka usaha?\"*\n• *\"rekomendasi pindah rumah bulan depan\"*\n• *\"hari libur & penting bulan ini\"*\nSaya akan langsung menghitungkannya dari data Kalender Bali!",
+            "Silakan tulis tanggal atau rencana kegiatan yang ingin Anda cek, nanti saya tampilkan evaluasi Dewasa Ayu dan unsur wariganya."
+        ]
+    },
+    {
+        "id": "sasih-karakteristik",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "sasih apa saja yang bagus untuk upacara besar",
+            "apa keistimewaan sasih kapat kedasa dan kesanga",
+            "kenapa sasih kasanga identik dengan tawur dan nyepi",
+            "kenapa banyak pernikahan dilakukan pada sasih kapat atau kedasa",
+            "apa itu sasih kanem dan kapitu"
+        ],
+        "kataKunci": ["sasih kapat", "sasih kedasa", "sasih kasanga", "sasih kapitu"],
+        "jawaban": [
+            "Dalam tradisi Bali, tiap **Sasih** memiliki nuansa tersendiri: **Sasih Kapat, Kalima, dan Kedasa** sering dipilih untuk upacara Dewa Yadnya maupun Manusa Yadnya (seperti pawiwahan) karena dianggap sejuk dan harmonis.",
+            "**Sasih Kapitu** dikenal dengan malam suci *Siwa Ratri*, **Sasih Kasanga** menjadi bulan penyucian alam (*Tawur Agung Kasanga* saat Tilem), dan **Sasih Kedasa** dibuka oleh *Hari Suci Nyepi*."
+        ]
+    },
+    {
+        "id": "pitra-yadnya-dan-aturan",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "apa pantangan dewasa ayu untuk ngaben atau pitra yadnya",
+            "kenapa kala gotongan dan semut sedulur dilarang untuk penguburan",
+            "hari apa yang dihindari untuk upacara kematian atau atiwa tiwa",
+            "bedanya syarat dewasa dewa yadnya dan pitra yadnya"
+        ],
+        "kataKunci": ["ngaben", "pitra yadnya", "penguburan", "atiwa tiwa"],
+        "jawaban": [
+            "Untuk upacara **Pitra Yadnya / penguburan / atiwa-tiwa**, hari seperti **Kala Gotongan** (Urip 14) dan **Semut Sedulur** (Urip 13) lazim dihindari berdasarkan patokan wariga.",
+            "Penentuan dewasa Pitra Yadnya memiliki aturan yang sangat spesifik (termasuk menghindari *Pasah* atau hari tertentu sesuai desa/adat setempat), sehingga selalu disarankan berkonsultasi dengan sulinggih atau pinandita setempat."
+        ]
+    },
+    {
+        "id": "pertanian-ternak-perikanan",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "hari baik untuk mulai bertani dan menanam padi",
+            "kapan waktu bagus mulai beternak ayam atau sapi menurut bali",
+            "dewasa ayu untuk melaut atau usaha perikanan",
+            "pantangan menanam pohon atau membuka tambak ikan",
+            "kapan hari bagus buka tambak atau pelihara burung"
+        ],
+        "kataKunci": ["bertani", "menanam", "beternak", "perikanan", "tambak"],
+        "jawaban": [
+            "Untuk **pertanian / bercocok tanam**, hari **Ayu Badra** sangat mendukung sedangkan **Ingkel Taru** dihindari untuk menanam atau menebang pohon keras.",
+            "Untuk **beternak hewan berkaki empat**, hindari **Ingkel Sato**; untuk **unggas**, hindari **Ingkel Manuk**; dan untuk **perikanan / tambak**, hindari **Ingkel Mina**. Anda bisa menanyakan langsung: *\"rekomendasi pertanian bulan ini\"* atau *\"hari baik beternak bulan depan\"*."
+        ]
+    },
+    {
+        "id": "ujian-wawancara-karier",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "hari baik untuk interview kerja atau melamar pekerjaan",
+            "dewasa ayu untuk sidang skripsi dan ujian",
+            "kapan waktu bagus mulai masuk kerja atau tanda tangan kontrak",
+            "ada hari baik buat presentasi proyek ke klien gak",
+            "hari bagus biar keterima kerja di kantor baru",
+            "bsk aman gak buat wawancara kerja min",
+            "spill tanggal oke buat kirim lamaran kerja bulan ini"
+        ],
+        "kataKunci": ["interview", "lamar kerja", "sidang skripsi", "ujian", "karier", "kontrak"],
+        "jawaban": [
+            "Untuk **karier, melamar pekerjaan, interview, atau memulai tugas baru**, unsur yang sangat mendukung adalah **Ayu Nulus**, **Eka Jala Rsi Menguntungkan**, **Panca Suda** (*Satria Wibawa*, *Sumur Sinaba*), serta **Rakam Mantri Sinaroja**.",
+            "Anda bisa langsung cek tanggalnya dengan mengetik *\"hari baik melamar kerja bulan ini\"* atau klik tanggal interview Anda di kalender lalu tanya *\"cocok buat wawancara kerja?\"*."
+        ]
+    },
+    {
+        "id": "perjalanan-merantau-mudik",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "hari baik untuk bepergian jauh atau merantau",
+            "dewasa ayu untuk mudik atau liburan keluar kota",
+            "pantangan perjalanan jauh di kalender bali apa saja",
+            "kenapa rakam nuju pati dihindari buat perjalanan jauh",
+            "kapan tanggal bagus berangkat merantau",
+            "aman gak buat roadtrip besok menurut wariga"
+        ],
+        "kataKunci": ["bepergian", "merantau", "mudik", "perjalanan jauh", "roadtrip"],
+        "jawaban": [
+            "Untuk **bepergian jauh atau merantau**, hari yang mendukung antara lain **Ayu Nulus**, sementara **Rakam Pantangan** (*Nuju Pati*, *Kala Tinantang*, *Macan Katawan*) lazim dihindari agar perjalanan lebih tenang dan selamat.",
+            "Coba tanyakan *\"rekomendasi perjalanan bulan ini\"* atau sebutkan tanggal keberangkatan Anda untuk melihat skor wariganya."
+        ]
+    },
+    {
+        "id": "usaha-kuliner-bisnis-online",
+        "kategori": "Dewasa Ayu",
+        "pertanyaan": [
+            "hari baik buka warung kopi atau kafe",
+            "dewasa ayu launching toko online atau jualan di marketplace",
+            "kapan tanggal bagus grand opening bisnis kuliner",
+            "hari bagus buka lapak umkm biar rame pembeli",
+            "syarat dewasa ayu untuk buka usaha baru apa aja",
+            "klo mau mulai bisnis kecil kecilan cari hari apa min"
+        ],
+        "kataKunci": ["warung kopi", "kafe", "toko online", "grand opening", "bisnis", "umkm"],
+        "jawaban": [
+            "Untuk **membuka usaha baru** (baik toko fisik, kafe, maupun bisnis online), unsur yang paling selaras adalah **Sedana Yoga**, **Ayu Nulus**, **Ayu Badra**, serta **Kala Gotongan** (Urip 14)—dan hindari **Tilem** serta **Panca Suda** (*Lebu Katiup Angin*).",
+            "Anda dapat langsung melihat 5 rekomendasi terbaik dengan menanyakan *\"hari baik buka usaha bulan ini\"*."
+        ]
+    },
+    {
+        "id": "nyepi-aturan-wisatawan",
+        "kategori": "Hari Raya",
+        "pertanyaan": [
+            "aturan nyepi untuk wisatawan dan non hindu di bali",
+            "apakah bandara ngurah rai tutup saat nyepi",
+            "saat nyepi internet dan data seluler dimatikan ya",
+            "bolehkah keluar hotel saat hari raya nyepi di bali",
+            "kenapa non hindu di bali ikut menghormati nyepi",
+            "kalau keadaan darurat medis pas nyepi gimana"
+        ],
+        "kataKunci": ["wisatawan", "non hindu", "bandara", "internet", "hotel", "darurat"],
+        "jawaban": [
+            "Selama **Nyepi** di Bali (24 jam), seluruh aktivitas umum berhenti sementara untuk menjaga kekhusyukan **Catur Brata Penyepian**—termasuk penutupan Bandara I Gusti Ngurah Rai, penonaktifan layanan data seluler komersial (Wi-Fi hotel/rumah umumnya tetap terbatas), dan tidak bepergian keluar rumah/hotel bagi siapa pun di wilayah Bali.",
+            "Untuk **keadaan darurat medis, melahirkan, atau kebencanaan**, pecalang dan petugas desa adat tetap siaga membantu serta mengawal ambulans menuju fasilitas kesehatan."
+        ]
+    },
+    {
+        "id": "beda-saka-dan-pawukon",
+        "kategori": "Kalender Bali",
+        "pertanyaan": [
+            "kenapa kalender bali pakai dua sistem sekaligus saka dan pawukon",
+            "apa bedanya siklus pawukon dan kalender saka",
+            "hari raya apa yang ikut pawukon dan mana yang ikut sasih",
+            "kenapa galungan ikut pawukon sedangkan nyepi ikut sasih",
+            "cara kerja sistem ganda kalender bali"
+        ],
+        "kataKunci": ["dua sistem", "pawukon dan saka", "ikut pawukon", "ikut sasih"],
+        "jawaban": [
+            "Kalender Bali memadukan dua sistem sekaligus:\n1. **Pawukon (siklus 210 hari)**: berbasis perputaran 30 Wuku & Wewaran. Hari raya yang mengikutinya (seperti **Galungan, Kuningan, Saraswati, Pagerwesi, dan Tumpek**) berulang tiap **210 hari**.\n2. **Kalender Saka (lunar-solar ~354–384 hari)**: berbasis Sasih & fase bulan. Hari raya yang mengikutinya (seperti **Nyepi, Siwa Ratri, Purnama, dan Tilem**) mengikuti peredaran bulan.",
+            "Kombinasi unik inilah yang membuat tradisi kalender Bali sangat kaya dan memiliki dinamika tanggal yang berbeda dari kalender Masehi."
+        ]
+    },
+    {
+        "id": "cek-ulang-tahun-otonan-210",
+        "kategori": "Tradisi Bali",
+        "pertanyaan": [
+            "gimana cara tahu tanggal otonan saya berikutnya",
+            "cara mencari kapan otonan saya jatuh tahun ini",
+            "berapa hari jarak antara satu otonan ke otonan berikutnya",
+            "apakah hari otonan saptawara pancawara dan wukunya selalu sama",
+            "kalau lahir rabu kliwon dungulan berarti otonannya pas galungan ya",
+            "otonan bisa dirayakan bareng galungan gak"
+        ],
+        "kataKunci": ["otonan berikutnya", "jarak otonan", "rabu kliwon dungulan", "otonan galungan"],
+        "jawaban": [
+            "Setiap **otonan** selalu berulang tepat **210 hari** kemudian pada kombinasi **Saptawara, Pancawara, dan Wuku** yang persis sama. Misalnya jika Anda lahir pada **Buda Kliwon Dungulan**, maka setiap Hari Raya Galungan (tiap 210 hari) sekaligus menjadi hari otonan Anda!",
+            "Anda dapat mencari tanggal lahir Bali Anda di kalender (cek Saptawara, Pancawara, dan Wuku) lalu hitung maju 210 hari (30 minggu) untuk menemukan tanggal otonan berikutnya."
+        ]
+    },
+    {
+        "id": "analogi-primbon-horoskop",
+        "kategori": "Klarifikasi & Mitos",
+        "pertanyaan": [
+            "apakah kalender bali itu sama kayak ramalan zodiak atau primbon",
+            "bedanya wariga bali sama ramalan nasib horoskop apa",
+            "apakah kalender bali dipakai buat meramal masa depan",
+            "ilmu wariga bali itu mistik atau astronomi budaya",
+            "kenapa banyak orang bali percaya perhitungan wariga"
+        ],
+        "kataKunci": ["ramalan zodiak", "primbon", "horoskop", "ramalan nasib", "mistik", "astronomi"],
+        "jawaban": [
+            "**Wariga Bali** bukan sekadar ramalan nasib seperti horoskop populer, melainkan sistem **penanggalan astronomis-budaya (lunisolar & siklus 210 hari)** yang dirumuskan leluhur untuk menyelaraskan ritme kehidupan manusia, pertanian, sosial, dan upacara spiritual dengan alam semesta.",
+            "Dalam praktiknya, wariga mengajarkan kehati-hatian dan perencanaan yang baik (*eling lan waspada*), bukan kepasrahan tanpa usaha."
+        ]
+    },
+    {
+        "id": "humor-beli-gadget-barang",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "hari baik buat beli hp atau laptop baru",
+            "kapan dewasa ayu beli motor atau mobil baru",
+            "tanggal bagus buat checkout keranjang belanja",
+            "hari baik makan enak atau traktir teman",
+            "ada hari baik buat beli rumah atau kendaraan gak min",
+            "kalo beli barang elektronik bagusnya pas apa"
+        ],
+        "kataKunci": ["beli hp", "beli laptop", "beli motor", "beli mobil", "checkout", "kendaraan"],
+        "jawaban": [
+            "Untuk membeli kendaraan, perangkat kerja, atau aset berharga, masyarakat Bali sering menyelaraskannya dengan hari **Ayu Nulus**, **Sedana Yoga**, atau pada paruh terang (**Penanggal**)—dan di momen **Tumpek Landep** perkakas serta kendaraan disyukuri secara khusus!",
+            "Kalau ingin mengecek tanggal terbaiknya bulan ini, coba tanya *\"cek dewasa ayu tanggal ...\"* pada tanggal rencana pembelian Anda."
+        ]
+    },
+    {
+        "id": "konteks-wuku-bhatara-sekarang",
+        "kategori": "Kontekstual",
+        "pertanyaan": [
+            "sekarang di tanggal terpilih wuku nya apa dan maknanya apa",
+            "apa info wuku sasih dan tahun saka pada tanggal yang dipilih",
+            "tanggal terpilih ini jatuh di sasih apa sih min",
+            "jelaskan kondisi kalender bulan dan tahun yang sedang dibuka ini"
+        ],
+        "kataKunci": ["wuku nya apa", "sasih apa sih", "sedang dibuka"],
+        "jawaban": [
+            "Pada tanggal terpilih **{{tanggal_terpilih}}** (tampilan **{{bulan}} {{tahun}}**), kalender Bali mencatat **Wuku {{wuku}}**, **Sasih {{sasih}}**, dan tahun **Çaka {{saka}}**.",
+            "Klik langsung tanggalnya pada grid kalender agar *Konteks Tanggal* aktif, lalu tanyakan detail wewaran, dewasa ayu, atau rerainan hari tersebut."
+        ]
+    },
+    {
+        "id": "typo-singkatan-ekstrem",
+        "kategori": "Santai & Analogi",
+        "pertanyaan": [
+            "pwwhan dws ayu ny kpn aj",
+            "otnan tuh apaan si min",
+            "kpn nyepii thn dpn",
+            "prnama sm tilm bedany ap",
+            "jlsin tntg wku sm ingkl dong",
+            "rekomen hri bgs bwt pndh rmh",
+            "tgl mrh bln dpn ad ap aj"
+        ],
+        "kataKunci": ["pwwhan", "rekomen", "pndh rmh"],
+        "jawaban": [
+            "Tenang, saya tetap bisa menangkap maksud pertanyaan singkat atau typo Anda! Cukup ketik misalnya *\"hari baik pernikahan bulan ini\"*, *\"kapan nyepi?\"*, atau *\"beda purnama dan tilem\"*.",
+            "Jika pertanyaan Anda tentang tanggal spesifik, Anda juga bisa klik tanggalnya di kalender terlebih dahulu agar konteksnya langsung terbaca."
         ]
     }
 ]
