@@ -276,7 +276,8 @@ describe('Smart Intent Recognition & Guided Conversation', () => {
         it('does not trigger marriage evaluator on "Temenku baru aja nikah kemarin."', async () => {
             const res = await ask('Temenku baru aja nikah kemarin.');
             expect(res.source).toBe('Asisten');
-            expect(res.text).not.toContain('pawiwahan');
+            expect(res.text).not.toContain('Padewasan');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
 
         it('does not trigger meeting evaluator on "Besok ada rapat penting di kantor."', async () => {
@@ -313,10 +314,10 @@ describe('Smart Intent Recognition & Guided Conversation', () => {
     });
 
     describe('6. Humor, Absurd, Sarcasm & Figurative Language', () => {
-        it('answers "Kapan aku kaya?" with witty banter and guided business prompt', async () => {
+        it('redirects "Kapan aku kaya?" concisely to Kalender Bali database without inventing', async () => {
             const res = await ask('Kapan aku kaya?');
             expect(res.source).toBe('Asisten');
-            expect(res.text.toLowerCase()).toContain('usaha');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
             expect(res.suggestions).toContain('Hari baik membuka usaha');
         });
 
@@ -326,21 +327,24 @@ describe('Smart Intent Recognition & Guided Conversation', () => {
             expect(res.text).not.toContain('Padewasan');
         });
 
-        it('handles sarcasm "bagus banget harinya buat nangis di pojokan" naturally', async () => {
+        it('handles sarcasm "bagus banget harinya buat nangis di pojokan" without evaluator or guessing', async () => {
             const res = await ask('bagus banget harinya buat nangis di pojokan');
             expect(res.source).toBe('Asisten');
-            expect(res.text.toLowerCase()).toContain('salah wuku');
+            expect(res.text).not.toContain('Padewasan');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
 
-        it('handles figurative metaphor "hidupku lagi kayak pangelong, gelap terus, kapan terang?"', async () => {
+        it('handles figurative metaphor without guessing feelings', async () => {
             const res = await ask('hidupku lagi kayak pangelong, gelap terus, kapan terang?');
             expect(res.source).toBe('Asisten');
-            expect(res.text.toLowerCase()).toContain('purnama');
+            expect(res.text).not.toContain('Padewasan');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
 
-        it('handles figurative wallet complaint "dompetku lagi kering banget nih"', async () => {
+        it('handles figurative wallet complaint without guessing or running evaluator', async () => {
             const res = await ask('dompetku lagi kering banget nih');
             expect(res.source).toBe('Asisten');
+            expect(res.text).not.toContain('Padewasan');
             expect(res.suggestions).toContain('Hari baik membuka usaha');
         });
 
@@ -351,28 +355,31 @@ describe('Smart Intent Recognition & Guided Conversation', () => {
     });
 
     describe('7. Hypothetical, Personal, Ambiguous & Out-of-Scope Queries', () => {
-        it('handles hypothetical question about Nyepi lasting a full month', async () => {
+        it('does not speculate on hypothetical Nyepi duration and redirects to Kalender Bali', async () => {
             const res = await ask('seandainya nyepi berlangsung sebulan penuh apa jadinya?');
             expect(res.source).toBe('Asisten');
-            expect(res.text.toLowerCase()).toContain('24 jam');
+            expect(res.text).not.toContain('Padewasan');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
 
         it('handles personal info question "siapa nama pacar saya?" without fabricating', async () => {
             const res = await ask('siapa nama pacar saya?');
             expect(res.source).toBe('Asisten');
-            expect(res.text.toLowerCase()).toContain('tidak');
+            expect(res.text).toMatch(/tidak tersedia|di luar|Kalender Bali/i);
         });
 
-        it('asks clarification on vague request "Aku pengen buka sesuatu."', async () => {
+        it('asks clarification on vague request "Aku pengen buka sesuatu." without guessing intent', async () => {
             const res = await ask('Aku pengen buka sesuatu.');
             expect(res.source).toBe('Klarifikasi');
+            expect(res.text).not.toMatch(/maksudnya mau buka/i);
             expect(res.suggestions).toContain('Hari baik membuka usaha');
         });
 
-        it('asks clarification on bare number "18"', async () => {
+        it('asks clarification on bare number "18" without guessing date intent', async () => {
             const res = await ask('18');
             expect(res.source).toBe('Klarifikasi');
-            expect(res.text).toContain('18');
+            expect(res.text).not.toMatch(/Maksud Anda ingin mengecek tanggal 18/i);
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
 
         it('asks clarification on bare word "usaha"', async () => {
@@ -381,24 +388,24 @@ describe('Smart Intent Recognition & Guided Conversation', () => {
             expect(res.source).toBe('Klarifikasi');
         });
 
-        it('answers simple arithmetic out-of-scope briefly and pivots to Kalender Bali', async () => {
+        it('refuses general knowledge math "24 + 18 berapa?" and redirects to Kalender Bali', async () => {
             const res = await ask('24 + 18 berapa?');
             expect(res.source).toBe('Asisten');
-            expect(res.text).toContain('42');
-            expect(res.text).toContain('Kalender Bali');
+            expect(res.text).not.toContain('42');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
 
-        it('answers capital of Indonesia briefly and pivots to Kalender Bali', async () => {
+        it('refuses general knowledge trivia "ibu kota indonesia apa?" and redirects to Kalender Bali', async () => {
             const res = await ask('ibu kota indonesia apa?');
             expect(res.source).toBe('Asisten');
-            expect(res.text).toContain('Jakarta');
-            expect(res.text).toContain('Kalender Bali');
+            expect(res.text).not.toContain('Jakarta');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
 
-        it('handles live weather out-of-scope honestly and pivots to Kalender Bali', async () => {
+        it('handles live weather out-of-scope concisely and redirects to Kalender Bali', async () => {
             const res = await ask('prediksi cuaca hujan besok gimana');
             expect(res.source).toBe('Asisten');
-            expect(res.text).toContain('Kalender Bali');
+            expect(res.text).toMatch(/Kalender Bali|Dewasa Ayu|hari baik/i);
         });
     });
 });
